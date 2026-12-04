@@ -220,3 +220,7 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+
+# Lokale Datenbank
+instance/
