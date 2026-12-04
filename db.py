@@ -1,13 +1,19 @@
+import os
+
 import click
 from flask_sqlalchemy import SQLAlchemy
 from app import app
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///oneshift.sqlite'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///oneshift.sqlite')
 
 db = SQLAlchemy()
 db.init_app(app)
 
-# Modelle kommen hier rein (jeder in seinem eigenen Branch)
+# Modelle kommen hier rein
+
+
+with app.app_context():
+    db.create_all()
 
 
 @click.command('init-db')
