@@ -1,6 +1,39 @@
+from datetime import date
+from decimal import Decimal
+
 from flask_wtf import FlaskForm
+from wtforms.fields import (DateField, DecimalField, EmailField, PasswordField, RadioField, SelectField,
+                            StringField, TextAreaField)
+from wtforms.validators import InputRequired, Length, NumberRange, Optional, Regexp, ValidationError
 
 from translations import _
+
+DISTRICTS = ['Charlottenburg', 'Friedrichshain', 'Hellersdorf', 'Hohenschönhausen', 'Köpenick', 'Kreuzberg',
+             'Lichtenberg', 'Marzahn', 'Mitte', 'Neukölln', 'Pankow', 'Prenzlauer Berg', 'Reinickendorf',
+             'Schöneberg', 'Spandau', 'Steglitz', 'Tempelhof', 'Tiergarten', 'Treptow', 'Wedding', 'Weißensee',
+             'Wilmersdorf', 'Zehlendorf']
+
+INDUSTRIES = ['Gastronomie', 'Event', 'Hotel', 'Catering', 'Sonstiges']
+LEVELS = ['Grundkenntnisse', 'Gut', 'Fließend', 'Muttersprache']
+
+not_blank = Regexp(r'.*\S', message='Bitte fülle dieses Feld aus.')
+
+
+def make_choices(first, values):
+    return [('', first)] + [(value, value) for value in values]
+
+
+def min_wage(day):
+    if day >= date(2027, 1, 1):
+        return Decimal('14.60')
+    return Decimal('13.90')
+
+
+def check_wage(wage, day):
+    if wage is None or wage.is_nan():
+        return
+    if wage < min_wage(day):
+        raise ValidationError('Der Lohn liegt unter dem Mindestlohn.')
 
 
 class BaseForm(FlaskForm):
@@ -19,4 +52,44 @@ class BaseForm(FlaskForm):
         return valid
 
 
-# Formulare kommen hier rein
+class LoginForm(BaseForm):
+    email = EmailField('E-Mail', validators=[InputRequired()])
+    password = PasswordField('Passwort', validators=[InputRequired()])
+
+
+class RegisterForm(BaseForm):
+    role = RadioField('Ich bin', default='student', choices=[
+        ('student', 'Studierende/r'), ('company', 'Unternehmen')])
+    name = StringField('Name', validators=[InputRequired(), Length(min=2, max=100), not_blank])
+    email = EmailField('E-Mail', validators=[InputRequired(), Length(max=200),
+        Regexp(r'^\s*[^@\s]+@[^@\s]+\.[^@\s]+\s*$', message='Bitte gib eine gültige E-Mail ein.')])
+    password = PasswordField('Passwort (mindestens 8 Zeichen)', validators=[
+        InputRequired(), Length(min=8, max=128)])
+
+
+class StudentProfileForm(BaseForm):
+    name = StringField('Name', validators=[InputRequired(), Length(max=100), not_blank])
+    phone = StringField('Telefon', validators=[Length(max=50)])
+    enrolled_until = DateField('Immatrikuliert bis', validators=[Optional()])
+    german = SelectField('Deutsch', choices=make_choices('Keine', LEVELS))
+    english = SelectField('Englisch', choices=make_choices('Keine', LEVELS))
+    about = TextAreaField('Über mich', validators=[Length(max=1000)])
+
+
+class CompanyProfileForm(BaseForm):
+    name = StringField('Firmenname', validators=[InputRequired(), Length(max=100), not_blank])
+    street = StringField('Straße und Hausnummer', validators=[Length(max=200)])
+    postal_code = StringField('PLZ', validators=[
+        Optional(), Regexp(r'^\d{5}$', message='Die PLZ hat fünf Ziffern.')])
+    district = SelectField('Bezirk', choices=make_choices('Bitte wählen', DISTRICTS))
+    industry = SelectField('Branche', choices=make_choices('Bitte wählen', INDUSTRIES))
+    contact_person = StringField('Ansprechperson', validators=[Length(max=100)])
+    phone = StringField('Telefon', validators=[Length(max=50)])
+    default_district = SelectField('Standard-Ort', choices=make_choices('Bitte wählen', DISTRICTS))
+    default_wage = DecimalField('Standard-Stundenlohn (€)', validators=[Optional(), NumberRange(max=1000)])
+
+    def validate_default_wage(self, field):
+        check_wage(field.data, date.today())
+
+
+# weitere Formulare kommen hier rein

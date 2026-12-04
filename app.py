@@ -1,4 +1,6 @@
-from flask import Flask, g, render_template
+from functools import wraps
+
+from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from flask_bootstrap import Bootstrap5
 
 app = Flask(__name__)
@@ -10,10 +12,11 @@ app.config.from_mapping(
 bootstrap = Bootstrap5(app)
 
 
-from db import db
+import forms
+from db import User, db
 from translations import _
 
-# in allen Templates verfügbat
+# in allen Templates verfügbar
 app.jinja_env.globals['_'] = _
 
 
@@ -22,9 +25,147 @@ app.jinja_env.globals['_'] = _
 @app.before_request
 def load_user():
     g.user = None
-    g.lang = 'de'
+    if 'user_id' in session:
+        g.user = db.session.get(User, session['user_id'])
+    if g.user:
+        g.lang = g.user.lang
+    else:
+        g.lang = session.get('lang', 'de')
+
+
+def login_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if g.user is None:
+            abort(401)
+        return func(*args, **kwargs)
+    return wrapper
+
+
+def student_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if g.user is None:
+            abort(401)
+        if g.user.role != 'student':
+            abort(403)
+        return func(*args, **kwargs)
+    return wrapper
+
+
+def company_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if g.user is None:
+            abort(401)
+        if g.user.role != 'company':
+            abort(403)
+        return func(*args, **kwargs)
+    return wrapper
+
+
+@app.errorhandler(401)
+def not_logged_in(e):
+    if request.path.startswith('/api/'):
+        return {'error': 'Nicht angemeldet'}, 401
+    flash(_('Bitte melde dich an.'), 'warning')
+    return redirect(url_for('login'))
 
 
 @app.route('/')
 def index():
     return render_template('index.html')
+
+
+def find_user(email):
+    query = db.select(User).filter_by(email=email.strip().lower())
+    return db.session.execute(query).scalar()
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    form = forms.LoginForm()
+    if form.validate_on_submit():
+        user = find_user(form.email.data)
+        if user and user.check_password(form.password.data):
+            session.clear()
+            session['user_id'] = user.id
+            # ab Schritt 4 und 5: auf die eigene Startseite je Rolle
+            return redirect(url_for('index'))
+        flash(_('E-Mail oder Passwort ist falsch.'), 'danger')
+    return render_template('login.html', form=form)
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    form = forms.RegisterForm()
+    if form.validate_on_submit():
+        if find_user(form.email.data):
+            flash(_('Diese E-Mail ist bereits registriert.'), 'danger')
+        else:
+            user = User(
+                role=form.role.data,
+                name=form.name.data.strip(),
+                email=form.email.data.strip().lower(),
+                lang=g.lang
+            )
+            user.set_password(form.password.data)
+            db.session.add(user)
+            db.session.commit()
+            session.clear()
+            session['user_id'] = user.id
+            flash(_('Willkommen! Bitte vervollständige dein Profil.'), 'success')
+            return redirect(url_for('profile'))
+    return render_template('register.html', form=form)
+
+
+@app.route('/logout', methods=['POST'])
+def logout():
+    session.clear()
+    session['lang'] = g.lang
+    return redirect(url_for('index'))
+
+
+@app.route('/lang/<lang>', methods=['POST'])
+def set_lang(lang):
+    if lang not in ['de', 'en']:
+        abort(404)
+    session['lang'] = lang
+    if g.user:
+        g.user.lang = lang
+        db.session.commit()
+    return redirect(request.referrer or url_for('index'))
+
+
+@app.route('/profile', methods=['GET', 'POST'])
+@login_required
+def profile():
+    if g.user.role == 'company':
+        return company_profile()
+    form = forms.StudentProfileForm(obj=g.user)
+    if request.method == 'GET':
+        form.german.data = g.user.languages.get('Deutsch', '')
+        form.english.data = g.user.languages.get('Englisch', '')
+    elif form.validate():
+        languages = dict(g.user.languages)
+        languages['Deutsch'] = form.german.data
+        languages['Englisch'] = form.english.data
+        g.user.languages = languages
+        g.user.name = form.name.data.strip()
+        g.user.phone = form.phone.data
+        g.user.enrolled_until = form.enrolled_until.data
+        g.user.about = form.about.data
+        db.session.commit()
+        flash(_('Profil gespeichert.'), 'success')
+        return redirect(url_for('profile'))
+    return render_template('profile.html', form=form)
+
+
+def company_profile():
+    form = forms.CompanyProfileForm(obj=g.user)
+    if form.validate_on_submit():
+        form.populate_obj(g.user)
+        db.session.commit()
+        flash(_('Profil gespeichert.'), 'success')
+        return redirect(url_for('profile'))
+    return render_template('profile.html', form=form)

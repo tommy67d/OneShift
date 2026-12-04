@@ -18,7 +18,27 @@
       </button>
       <div class="collapse navbar-collapse" id="navbar">
         <ul class="navbar-nav ms-auto">
-          {# Menüpunkte kommen hier rein #}
+          {% if not g.user %}
+            {{ render_nav_item('login', _('Anmelden')) }}
+          {% else %}
+            {# Menüpunkte je Rolle kommen hier rein #}
+            {{ render_nav_item('profile', _('Profil')) }}
+            <li class="nav-item">
+              <form action="{{ url_for('logout') }}" method="post">
+                <button class="nav-link">{{ _('Abmelden') }}</button>
+              </form>
+            </li>
+          {% endif %}
+          <li class="nav-item">
+            <form action="{{ url_for('set_lang', lang='de') }}" method="post">
+              <button class="nav-link {% if g.lang == 'de' %}active fw-bold{% endif %}">DE</button>
+            </form>
+          </li>
+          <li class="nav-item">
+            <form action="{{ url_for('set_lang', lang='en') }}" method="post">
+              <button class="nav-link {% if g.lang == 'en' %}active fw-bold{% endif %}">EN</button>
+            </form>
+          </li>
         </ul>
       </div>
     </div>

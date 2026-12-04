@@ -18,7 +18,7 @@
     <div class="card p-4">
       <h2>{{ _('Für Unternehmen') }}</h2>
       <p>{{ _('Schreibe eine Schicht in unter einer Minute aus und finde kurzfristig Aushilfen.') }}</p>
-      {# Schritt 2: Button „Anmelden“ #}
+      <a class="btn btn-primary" href="{{ url_for('login') }}">{{ _('Anmelden') }}</a>
     </div>
   </div>
 </div>
