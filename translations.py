@@ -38,6 +38,13 @@ EN = {
     'Immatrikuliert bis': 'Enrolled until',
     'Ich bin': 'I am a',
     'Über mich': 'About me',
+    'Bitte fülle dieses Feld aus.': 'Please fill in this field.',
+    'Bitte gib eine gültige E-Mail ein.': 'Please enter a valid email.',
+    'Bitte melde dich an.': 'Please log in.',
+    'E-Mail oder Passwort ist falsch.': 'Wrong email or password.',
+    'Diese E-Mail ist bereits registriert.': 'This email is already registered.',
+    'Die PLZ hat fünf Ziffern.': 'The postal code has five digits.',
+    'Der Lohn liegt unter dem Mindestlohn.': 'The wage is below the minimum wage.',
 }
 
 
