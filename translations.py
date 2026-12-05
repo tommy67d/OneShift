@@ -16,14 +16,28 @@ EN = {
     'Name': 'Name',
     'Telefon': 'Phone',
     'Buche einzelne Tage, wenn du Zeit hast. Ohne feste Wochenstunden und ohne Bindung.':
-        'Book single days whenever you have time. No fixed weekly hours, no commitment.',
+    'Book single days whenever you have time. No fixed weekly hours, no commitment.',
     'Für Studierende': 'For students',
     'Für Unternehmen': 'For companies',
     'Kurzfristige Schichten für Studierende.': 'Short-notice shifts for students.',
     'Menü': 'Menu',
     'Schreibe eine Schicht in unter einer Minute aus und finde kurzfristig Aushilfen.':
-        'Post a shift in under a minute and find help at short notice.',
+    'Post a shift in under a minute and find help at short notice.',
     'Willkommen bei OneShift': 'Welcome to OneShift',
+
+    'Unternehmen': 'Company',
+    'Firmenname': 'Company name',
+    'Ansprechperson': 'Contact person',
+    'Branche': 'Industry',
+    'Bezirk': 'District',
+    'PLZ': 'Postal code',
+    'Straße und Hausnummer': 'Street and number',
+    'Standard-Ort': 'Default location',
+    'Standard-Stundenlohn (€)': 'Default hourly wage (€)',
+    'Studierende/r': 'Student',
+    'Immatrikuliert bis': 'Enrolled until',
+    'Ich bin': 'I am a',
+    'Über mich': 'About me',
 }
 
 
