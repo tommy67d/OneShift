@@ -24,7 +24,6 @@ EN = {
     'Schreibe eine Schicht in unter einer Minute aus und finde kurzfristig Aushilfen.':
     'Post a shift in under a minute and find help at short notice.',
     'Willkommen bei OneShift': 'Welcome to OneShift',
-
     'Unternehmen': 'Company',
     'Firmenname': 'Company name',
     'Ansprechperson': 'Contact person',
@@ -45,6 +44,16 @@ EN = {
     'Diese E-Mail ist bereits registriert.': 'This email is already registered.',
     'Die PLZ hat fünf Ziffern.': 'The postal code has five digits.',
     'Der Lohn liegt unter dem Mindestlohn.': 'The wage is below the minimum wage.',
+    'Bitte wählen': 'Please choose',
+    'Keine': 'None',
+    'Sonstiges': 'Other',
+    'Mo': 'Mon',
+    'Di': 'Tue',
+    'Mi': 'Wed',
+    'Do': 'Thu',
+    'Fr': 'Fri',
+    'Sa': 'Sat',
+    'So': 'Sun',
 }
 
 
