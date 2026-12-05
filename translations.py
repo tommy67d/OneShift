@@ -54,6 +54,16 @@ EN = {
     'Fr': 'Fri',
     'Sa': 'Sat',
     'So': 'Sun',
+    'Deutsch': 'German',
+    'Englisch': 'English',
+    'Muttersprache': 'Native',
+    'Fließend': 'Fluent',
+    'Gut': 'Good',
+    'Grundkenntnisse': 'Basic',
+    'Gastronomie': 'Gastronomy',
+    'Hotel': 'Hotel',
+    'Event': 'Events',
+    'Catering': 'Catering',
 }
 
 
