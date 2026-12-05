@@ -2,6 +2,19 @@ from flask import g
 
 
 EN = {
+    'Abmelden': 'Log out',
+    'Anmelden': 'Log in',
+    'Registrieren': 'Sign up',
+    'Konto erstellen': 'Create account',
+    'Profil': 'Profile',
+    'Profil gespeichert.': 'Profile saved.',
+    'Speichern': 'Save',
+    'Willkommen! Bitte vervollständige dein Profil.': 'Welcome! Please complete your profile.',
+    'E-Mail': 'Email',
+    'Passwort': 'Password',
+    'Passwort (mindestens 8 Zeichen)': 'Password (at least 8 characters)',
+    'Name': 'Name',
+    'Telefon': 'Phone',
     'Buche einzelne Tage, wenn du Zeit hast. Ohne feste Wochenstunden und ohne Bindung.':
         'Book single days whenever you have time. No fixed weekly hours, no commitment.',
     'Für Studierende': 'For students',
