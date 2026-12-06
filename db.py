@@ -51,6 +51,26 @@ class User(db.Model):
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
 
+class ShiftTemplate(db.Model):
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    company_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    title = db.Column(db.String(100), nullable=False)
+    activity = db.Column(db.String(50), nullable=False)
+    district = db.Column(db.String(50), nullable=False)
+    language = db.Column(db.String(50), nullable=False)
+    description = db.Column(db.Text, nullable=False, default='')
+    start_time = db.Column(db.Time, nullable=False)
+    end_time = db.Column(db.Time, nullable=False)
+    hourly_wage = db.Column(db.Numeric(6, 2), nullable=False)
+    positions = db.Column(db.Integer, nullable=False, default=1)
+    company = db.relationship('User', back_populates='templates')
+
+    def time_text(self):
+        return self.start_time.strftime('%H:%M') + '–' + self.end_time.strftime('%H:%M')
+
+    def wage_text(self):
+        return euro(self.hourly_wage)
+
 # Modelle kommen hier rein
 
 
