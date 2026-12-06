@@ -12,6 +12,12 @@ app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:/
 db = SQLAlchemy()
 db.init_app(app)
 
+WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+
+
+def euro(amount):
+    return f'{amount:.2f} €'.replace('.', ',')
+
 # Modelle kommen hier rein
 
 
