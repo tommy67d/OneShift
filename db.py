@@ -1,8 +1,11 @@
 import os
+from datetime import datetime
 
 import click
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import check_password_hash, generate_password_hash
 from app import app
+from translations import _
 
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///oneshift.sqlite')
 
