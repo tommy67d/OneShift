@@ -78,6 +78,16 @@ EN = {
     'von': 'of',
     'Personen': 'people',
     'Neue Anfragen': 'New requests',
+    'Absagen': 'Cancel',
+    'Ausschreiben': 'Post',
+    'Bearbeiten': 'Edit',
+    'Erneut ausschreiben': 'Post again',
+    'Löschen': 'Delete',
+    'Neue Schicht': 'New shift',
+    'Neue Vorlage': 'New template',
+    'Wirklich absagen': 'Really cancel',
+    'Wirklich löschen': 'Really delete',
+    'Auch als Vorlage speichern': 'Also save as template',
 }
 
 
