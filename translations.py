@@ -104,12 +104,25 @@ EN = {
     'Titel': 'Title',
     'Tätigkeit': 'Job',
     'Von': 'From',
-    'Auf- und Abbau': 'Setup and teardown',
+    'Auf- und Abbau': 'Setup and  teardown',
     'Bar': 'Bar',
     'Einlass': 'Admission',
     'Garderobe': 'Cloakroom',
     'Küche': 'Kitchen',
     'Service': 'Service',
+    'Beginn und Ende dürfen nicht gleich sein.': 'Start and end must differ.',
+    'Der Beginn liegt in der Vergangenheit.': 'The start is in the past.',
+    'Diese Schicht kann nicht mehr abgesagt werden.': 'This shift can no longer be cancelled.',
+    'Es sind bereits mehr Personen bestätigt.': 'More people are already confirmed.',
+    'Zeit, Ort und Lohn sind fest, weil bereits jemand bestätigt ist.':
+    'Time, location and wage are fixed because someone is already confirmed.',
+    'Keine Schichten vorhanden.': 'No shifts.',
+    'Noch keine Vorlagen.': 'No templates yet.',
+    'Schicht abgesagt.': 'Shift cancelled.',
+    'Schicht gespeichert.': 'Shift saved.',
+    'Schicht veröffentlicht.': 'Shift published.',
+    'Vorlage gelöscht.': 'Template deleted.',
+    'Vorlage gespeichert.': 'Template saved.',
 
 }
 
