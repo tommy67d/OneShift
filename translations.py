@@ -104,6 +104,12 @@ EN = {
     'Titel': 'Title',
     'Tätigkeit': 'Job',
     'Von': 'From',
+    'Auf- und Abbau': 'Setup and teardown',
+    'Bar': 'Bar',
+    'Einlass': 'Admission',
+    'Garderobe': 'Cloakroom',
+    'Küche': 'Kitchen',
+    'Service': 'Service',
 
 }
 
