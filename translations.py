@@ -93,7 +93,18 @@ EN = {
     'Schicht erstellen': 'Create shift',
     'Schicht-Vorlagen': 'Shift templates',
     'Vorlage bearbeiten': 'Edit template',
-    'Vorlagen': 'Templates',
+    'Vorlagen': 'Templates',    'Benötigte Personen': 'People needed',
+    'Benötigte Sprache': 'Required language',
+    'Beschreibung (optional)': 'Description (optional)',
+    'Bis': 'To',
+    'Datum': 'Date',
+    'Deutsch oder Englisch': 'German or English',
+    'Ort / Bezirk': 'Location / district',
+    'Stundenlohn (€)': 'Hourly wage (€)',
+    'Titel': 'Title',
+    'Tätigkeit': 'Job',
+    'Von': 'From',
+
 }
 
 
