@@ -64,6 +64,20 @@ EN = {
     'Hotel': 'Hotel',
     'Event': 'Events',
     'Catering': 'Catering',
+    'Abgelaufen': 'Expired',
+    'Abgelehnt': 'Rejected',
+    'Abgesagt': 'Cancelled',
+    'Abgeschlossen': 'Completed',
+    'Alle': 'All',
+    'Angefragt': 'Requested',
+    'Besetzt': 'Filled',
+    'Bestätigt': 'Confirmed',
+    'Offen': 'Open',
+    'Vergangen': 'Past',
+    'besetzt': 'filled',
+    'von': 'of',
+    'Personen': 'people',
+    'Neue Anfragen': 'New requests',
 }
 
 
