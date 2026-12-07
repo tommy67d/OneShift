@@ -88,6 +88,12 @@ EN = {
     'Wirklich absagen': 'Really cancel',
     'Wirklich löschen': 'Really delete',
     'Auch als Vorlage speichern': 'Also save as template',
+    'Meine Schichten': 'My shifts',
+    'Schicht bearbeiten': 'Edit shift',
+    'Schicht erstellen': 'Create shift',
+    'Schicht-Vorlagen': 'Shift templates',
+    'Vorlage bearbeiten': 'Edit template',
+    'Vorlagen': 'Templates',
 }
 
 
