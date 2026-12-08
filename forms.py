@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from decimal import Decimal
+from tabnanny import check
 
 from flask_wtf import FlaskForm
 from wtforms.fields import (DateField, DecimalField, EmailField, PasswordField, RadioField, SelectField,
@@ -113,7 +114,19 @@ class ShiftTemplateForm(BaseForm):
             raise ValidationError('Beginn und Ende dürfen nicht gleich sein.')
 
     def validate_hourly_wage(self, field):
-        check_wage(field.data, date.today())        
+        check_wage(field.data, date.today())
+
+        
+    class ShiftForm(ShiftTemplateForm): 
+        date = DateField('Datum', validators=[InputRequired()])
+        save_template = BooleanField('Auch als Vorlage speichern') 
+
+    def validate_date(self, field):  
+        if field.data and self.start_time.data:
+            if datetime.combine(field.data, self.start_time.data) <= datetime.now():  
+                raise ValidationError('Der Beginn liegt in der Vergangenheit.')  
+    def validate_hourly_wage(self, field): 
+        check_wage(field.data, self.date.data or date.today())  
 
 
 # weitere Klassen:
