@@ -117,9 +117,9 @@ class ShiftTemplateForm(BaseForm):
         check_wage(field.data, date.today())
 
         
-    class ShiftForm(ShiftTemplateForm): 
-        date = DateField('Datum', validators=[InputRequired()])
-        save_template = BooleanField('Auch als Vorlage speichern') 
+class ShiftForm(ShiftTemplateForm): 
+    date = DateField('Datum', validators=[InputRequired()])
+    save_template = BooleanField('Auch als Vorlage speichern') 
 
     def validate_date(self, field):  
         if field.data and self.start_time.data:
