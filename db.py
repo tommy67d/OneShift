@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import click
 from flask_sqlalchemy import SQLAlchemy
@@ -13,6 +13,15 @@ db = SQLAlchemy()
 db.init_app(app)
 
 WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+
+STATUS_TEXT = {
+    'requested': 'Angefragt',
+    'confirmed': 'Bestätigt',
+    'completed': 'Abgeschlossen',
+    'rejected': 'Abgelehnt',
+    'expired': 'Abgelaufen',
+    'cancelled': 'Abgesagt',
+}
 
 
 def euro(amount):
@@ -32,6 +41,7 @@ class User(db.Model):
     enrolled_until = db.Column(db.Date)
     languages = db.Column(db.JSON, nullable=False, default=dict)  # z. B. {'Deutsch': 'Gut'}
     about = db.Column(db.Text)
+    bookings = db.relationship('Booking', back_populates='student')
 
     # nur Unternehmen
     street = db.Column(db.String(200))
@@ -86,6 +96,7 @@ class Shift(db.Model):
     positions = db.Column(db.Integer, nullable=False, default=1)
     cancelled = db.Column(db.Boolean, nullable=False, default=False)
     company = db.relationship('User', back_populates='shifts')
+    bookings = db.relationship('Booking', back_populates='shift')
 
     def hours(self):
         return (self.end - self.start).total_seconds() / 3600
@@ -105,7 +116,41 @@ class Shift(db.Model):
     def has_ended(self):
         return not self.cancelled and self.end <= datetime.now()
 
-# Modelle kommen hier rein
+
+class Booking(db.Model):
+    __table_args__ = (db.UniqueConstraint('shift_id', 'student_id'),)
+
+    id = db.Column(db.Integer, primary_key=True, index=True)
+    shift_id = db.Column(db.Integer, db.ForeignKey('shift.id'), nullable=False)
+    student_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    # requested, confirmed oder rejected
+    status = db.Column(db.String(20), nullable=False, default='requested')
+    hours_worked = db.Column(db.Numeric(4, 2))
+    tip = db.Column(db.Numeric(6, 2))
+    rating_of_student = db.Column(db.Integer)
+    comment_of_student = db.Column(db.Text)
+    rating_of_company = db.Column(db.Integer)
+    comment_of_company = db.Column(db.Text)
+    shift = db.relationship('Shift', back_populates='bookings')
+    student = db.relationship('User', back_populates='bookings')
+
+    def get_status(self):
+        now = datetime.now()
+        if self.shift.cancelled:
+            return 'cancelled'
+        if self.status == 'confirmed' and self.shift.end <= now:
+            return 'completed'
+        if self.status == 'requested' and self.shift.start <= now:
+            return 'expired'
+        return self.status
+
+    def status_text(self):
+        return _(STATUS_TEXT[self.get_status()])
+
+    def can_cancel(self):
+        if self.get_status() not in ['requested', 'confirmed']:
+            return False
+        return self.shift.start - datetime.now() >= timedelta(hours=24)
 
 
 with app.app_context():
