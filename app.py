@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from functools import wraps
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
@@ -13,7 +14,7 @@ bootstrap = Bootstrap5(app)
 
 
 import forms
-from db import User, db
+from db import User, db, Shift, ShiftTemplate
 from translations import _
 
 # in allen Templates verfügbar
