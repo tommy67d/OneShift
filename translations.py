@@ -64,14 +64,14 @@ EN = {
     'Hotel': 'Hotel',
     'Event': 'Events',
     'Catering': 'Catering',
-    'Abgelaufen': 'Expired',
-    'Abgelehnt': 'Rejected',
-    'Abgesagt': 'Cancelled',
-    'Abgeschlossen': 'Completed',
-    'Alle': 'All',
     'Angefragt': 'Requested',
-    'Besetzt': 'Filled',
     'Bestätigt': 'Confirmed',
+    'Abgeschlossen': 'Completed',
+    'Abgelehnt': 'Rejected',
+    'Abgelaufen': 'Expired',
+    'Abgesagt': 'Cancelled',
+    'Alle': 'All',
+    'Besetzt': 'Filled',
     'Offen': 'Open',
     'Vergangen': 'Past',
     'besetzt': 'filled',
@@ -123,7 +123,6 @@ EN = {
     'Schicht veröffentlicht.': 'Shift published.',
     'Vorlage gelöscht.': 'Template deleted.',
     'Vorlage gespeichert.': 'Template saved.',
-
 }
 
 
