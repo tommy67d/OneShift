@@ -64,6 +64,12 @@ EN = {
     'Hotel': 'Hotel',
     'Event': 'Events',
     'Catering': 'Catering',
+    'Angefragt': 'Requested',
+    'Bestätigt': 'Confirmed',
+    'Abgeschlossen': 'Completed',
+    'Abgelehnt': 'Rejected',
+    'Abgelaufen': 'Expired',
+    'Abgesagt': 'Cancelled',
 }
 
 
