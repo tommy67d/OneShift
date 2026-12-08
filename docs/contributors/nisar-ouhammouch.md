@@ -35,7 +35,3 @@ Studierende fragen eine offene Schicht an und sehen ihre Anfragen mit Status in 
 Unternehmen sehen eingegangene Anfragen zu ihren Schichten und bestätigen oder lehnen ab, bestätigte Schicht wird als „besetzt“ markiert
 Validierung: keine doppelte Anfrage für dieselbe Schicht, keine Anfrage auf bereits besetzte Schichten
 REST-API mit JSON: offene Schichten und eigene Buchungen abrufen (z. B. GET /api/shifts, GET /api/bookings)
-
-### KI-Nutzung
-
-Das Datenmodell `Booking` (Schritt 3, Teil B: `Booking`, Statustexte, freie Plätze und Status einer Schicht in `db.py` und `translations.py`) habe ich mit Claude Code, einem agentischen KI-Tool, erstellt. Grundlage war die Schritt-Anleitung unseres Teams. Ich habe den Code gelesen und lokal getestet.
