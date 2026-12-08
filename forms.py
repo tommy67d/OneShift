@@ -1,13 +1,14 @@
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 from flask_wtf import FlaskForm
 from wtforms.fields import (DateField, DecimalField, EmailField, PasswordField, RadioField, SelectField,
-                            StringField, TextAreaField)
+                            StringField, TextAreaField, BooleanField, IntegerField, TimeField)
 from wtforms.validators import InputRequired, Length, NumberRange, Optional, Regexp, ValidationError
 
 from translations import _
 
+ACTIVITIES = ['Service', 'Bar', 'Küche', 'Garderobe', 'Einlass', 'Auf- und Abbau', 'Sonstiges']
 DISTRICTS = ['Charlottenburg', 'Friedrichshain', 'Hellersdorf', 'Hohenschönhausen', 'Köpenick', 'Kreuzberg',
              'Lichtenberg', 'Marzahn', 'Mitte', 'Neukölln', 'Pankow', 'Prenzlauer Berg', 'Reinickendorf',
              'Schöneberg', 'Spandau', 'Steglitz', 'Tempelhof', 'Tiergarten', 'Treptow', 'Wedding', 'Weißensee',
@@ -15,6 +16,7 @@ DISTRICTS = ['Charlottenburg', 'Friedrichshain', 'Hellersdorf', 'Hohenschönhaus
 
 INDUSTRIES = ['Gastronomie', 'Event', 'Hotel', 'Catering', 'Sonstiges']
 LEVELS = ['Grundkenntnisse', 'Gut', 'Fließend', 'Muttersprache']
+LANGUAGES = ['Deutsch', 'Englisch', 'Deutsch oder Englisch']
 
 not_blank = Regexp(r'.*\S', message='Bitte fülle dieses Feld aus.')
 
