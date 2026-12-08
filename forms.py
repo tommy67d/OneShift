@@ -92,4 +92,26 @@ class CompanyProfileForm(BaseForm):
         check_wage(field.data, date.today())
 
 
-# weitere Formulare kommen hier rein
+class ShiftTemplateForm(BaseForm):
+    title = StringField('Titel', validators=[InputRequired(), Length(max=100), not_blank])
+    activity = SelectField(
+        'Tätigkeit', choices=make_choices('Bitte wählen', ACTIVITIES), validators=[InputRequired()])
+    start_time = TimeField('Von', validators=[InputRequired()])
+    end_time = TimeField('Bis', validators=[InputRequired()])
+    district = SelectField(
+        'Ort / Bezirk', choices=make_choices('Bitte wählen', DISTRICTS), validators=[InputRequired()])
+    hourly_wage = DecimalField('Stundenlohn (€)', validators=[InputRequired(), NumberRange(max=1000)])
+    positions = IntegerField('Benötigte Personen', default=1, validators=[
+        InputRequired(), NumberRange(min=1, max=100)])
+    language = SelectField('Benötigte Sprache', choices=[(value, value) for value in LANGUAGES])
+    description = TextAreaField('Beschreibung (optional)', default='', validators=[Length(max=2000)])
+
+    def validate_end_time(self, field):
+        if field.data and field.data == self.start_time.data:
+            raise ValidationError('Beginn und Ende dürfen nicht gleich sein.')
+
+    def validate_hourly_wage(self, field):
+        check_wage(field.data, date.today())        
+
+
+# weitere Klassen:
