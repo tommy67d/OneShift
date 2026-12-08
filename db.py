@@ -98,6 +98,16 @@ class Shift(db.Model):
     company = db.relationship('User', back_populates='shifts')
     bookings = db.relationship('Booking', back_populates='shift')
 
+    def count_bookings(self, status):
+        count = 0
+        for booking in self.bookings:
+            if booking.status == status:
+                count += 1
+        return count
+
+    def free_spots(self):
+        return self.positions - self.count_bookings('confirmed')
+
     def hours(self):
         return (self.end - self.start).total_seconds() / 3600
 
@@ -115,6 +125,13 @@ class Shift(db.Model):
 
     def has_ended(self):
         return not self.cancelled and self.end <= datetime.now()
+
+    def get_status(self):
+        if self.cancelled or self.start <= datetime.now():
+            return 'past'
+        if self.free_spots() > 0:
+            return 'open'
+        return 'filled'
 
 
 class Booking(db.Model):
