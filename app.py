@@ -204,4 +204,16 @@ def fill_shift(shift, form):
     if shift.end <= shift.start:
         shift.end = shift.end + timedelta(days=1)
 
+@app.route('/company/shifts')
+@company_required
+def company_shifts():
+    status = request.args.get('status', '')
+    found_shifts = []
+    for shift in g.user.shifts:
+        if status == '' or shift.get_status() == status:
+            found_shifts.append(shift)
+    return render_template('company_shifts.html', shifts=found_shifts)
+
+
+
 
