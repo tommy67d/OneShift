@@ -275,5 +275,60 @@ def edit_shift(id):
             return redirect(url_for('company_shifts'))
     return render_template('form.html', form=form, heading=_('Schicht bearbeiten'))
 
+@app.route('/company/shifts/<int:id>/cancel', methods=['POST'])
+@company_required
+def cancel_shift(id):
+    shift = get_own_shift(id)
+    if shift.get_status() == 'past':
+        flash(_('Diese Schicht kann nicht mehr abgesagt werden.'), 'danger')
+    else:
+        shift.cancelled = True
+        db.session.commit()
+        flash(_('Schicht abgesagt.'), 'success')
+    return redirect(url_for('company_shifts'))
+
+
+@app.route('/company/templates')
+@company_required
+def shift_templates():
+    return render_template('shift_templates.html', templates=g.user.templates)
+
+
+@app.route('/company/templates/new', methods=['GET', 'POST'])
+@company_required
+def create_template():
+    form = forms.ShiftTemplateForm(
+        district=g.user.default_district, hourly_wage=g.user.default_wage)
+    if form.validate_on_submit():
+        template = ShiftTemplate(company_id=g.user.id)
+        form.populate_obj(template)
+        db.session.add(template)
+        db.session.commit()
+        flash(_('Vorlage gespeichert.'), 'success')
+        return redirect(url_for('shift_templates'))
+    return render_template('form.html', form=form, heading=_('Neue Vorlage'))
+
+
+@app.route('/company/templates/<int:id>/edit', methods=['GET', 'POST'])
+@company_required
+def edit_template(id):
+    template = get_own_template(id)
+    form = forms.ShiftTemplateForm(obj=template)
+    if form.validate_on_submit():
+        form.populate_obj(template)
+        db.session.commit()
+        flash(_('Vorlage gespeichert.'), 'success')
+        return redirect(url_for('shift_templates'))
+    return render_template('form.html', form=form, heading=_('Vorlage bearbeiten'))
+
+
+@app.route('/company/templates/<int:id>/delete', methods=['POST'])
+@company_required
+def delete_template(id):
+    db.session.delete(get_own_template(id))
+    db.session.commit()
+    flash(_('Vorlage gelöscht.'), 'success')
+    return redirect(url_for('shift_templates'))
+
 
 
