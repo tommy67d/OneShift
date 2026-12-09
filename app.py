@@ -177,3 +177,10 @@ def get_shift(id):
     if shift is None: 
         abort(404)  
     return shift 
+
+def get_own_shift(id):   
+    shift = get_shift(id) 
+    if shift.company_id != g.user.id:  
+        abort(404)  
+    return shift
+
