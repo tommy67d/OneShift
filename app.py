@@ -184,3 +184,10 @@ def get_own_shift(id):
         abort(404)  
     return shift
 
+def get_own_template(id):  
+    template = db.session.get(ShiftTemplate, id)  
+    if template is None or template.company_id != g.user.id:  
+        abort(404)  
+    return template 
+
+
