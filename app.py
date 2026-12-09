@@ -171,3 +171,9 @@ def company_profile():
         flash(_('Profil gespeichert.'), 'success')
         return redirect(url_for('profile'))
     return render_template('profile.html', form=form)
+
+def get_shift(id):  
+    shift = db.session.get(Shift, id) 
+    if shift is None: 
+        abort(404)  
+    return shift 
