@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from 'bootstrap5/form.html' import render_field %}
+
+{% block HEADER %}
+<h1>{% block TITLE %}{{ heading }}{% endblock %}</h1>
+{% endblock %}
+
+{% block CONTENT %}
+<form method="post" class="card p-4">
+  {{ form.csrf_token }}
+  {% for field in form %}
+    {% if field.name != 'csrf_token' %}
+      {{ render_field(field) }}
+    {% endif %}
+  {% endfor %}
+  <div><input type="submit" value="{{ _('Speichern') }}" class="btn btn-primary"></div>
+</form>
+{% endblock %}
