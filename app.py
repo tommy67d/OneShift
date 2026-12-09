@@ -244,5 +244,36 @@ def create_shift():
         return redirect(url_for('company_shifts'))
     return render_template('form.html', form=form, heading=_('Neue Schicht'))
 
+# Edit Shift
+@app.route('/company/shifts/<int:id>/edit', methods=['GET', 'POST'])
+@company_required
+def edit_shift(id):
+    shift = get_own_shift(id)
+    if shift.get_status() == 'past':
+        abort(404)
+    form = forms.ShiftForm(
+        obj=shift, date=shift.start.date(), start_time=shift.start.time(),
+        end_time=shift.end.time())
+    del form.save_template
+    if form.validate_on_submit():
+        confirmed = shift.count_bookings('confirmed')
+        changed = (
+            form.date.data != shift.start.date()
+            or form.start_time.data != shift.start.time()
+            or form.end_time.data != shift.end.time()
+            or form.district.data != shift.district
+            or form.hourly_wage.data != shift.hourly_wage
+        )
+        if confirmed > 0 and changed:
+            flash(_('Zeit, Ort und Lohn sind fest, weil bereits jemand bestätigt ist.'), 'danger')
+        elif form.positions.data < confirmed:
+            flash(_('Es sind bereits mehr Personen bestätigt.'), 'danger')
+        else:
+            fill_shift(shift, form)
+            db.session.commit()
+            flash(_('Schicht gespeichert.'), 'success')
+            return redirect(url_for('company_shifts'))
+    return render_template('form.html', form=form, heading=_('Schicht bearbeiten'))
+
 
 
