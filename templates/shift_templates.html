@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block HEADER %}
+<h1>{% block TITLE %}{{ _('Schicht-Vorlagen') }}{% endblock %}</h1>
+{% endblock %}
+
+{% block CONTENT %}
+<p><a class="btn btn-primary" href="{{ url_for('create_template') }}">{{ _('Neue Vorlage') }}</a></p>
+{% for template in templates %}
+  <div class="card p-4 mb-3">
+    <h2 class="h5">{{ template.title }}</h2>
+    <p class="text-muted">
+      {{ _(template.activity) }} · {{ template.time_text() }} · {{ template.district }} ·
+      {{ template.wage_text() }}/h · {{ template.positions }} {{ _('Personen') }} · {{ _(template.language) }}
+    </p>
+    <div>
+      <a class="btn btn-primary" href="{{ url_for('create_shift', template=template.id) }}">{{ _('Ausschreiben') }}</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('edit_template', id=template.id) }}">{{ _('Bearbeiten') }}</a>
+      <details class="mt-2">
+        <summary>{{ _('Löschen') }}</summary>
+        <form action="{{ url_for('delete_template', id=template.id) }}" method="post">
+          <input type="submit" value="{{ _('Wirklich löschen') }}" class="btn btn-danger mt-2">
+        </form>
+      </details>
+    </div>
+  </div>
+{% else %}
+  <p>{{ _('Noch keine Vorlagen.') }}</p>
+{% endfor %}
+{% endblock %}
