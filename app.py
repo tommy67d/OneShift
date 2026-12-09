@@ -91,8 +91,9 @@ def login():
         if user and user.check_password(form.password.data):
             session.clear()
             session['user_id'] = user.id
-            # ab Schritt 4 und 5: auf die eigene Startseite je Rolle
-            return redirect(url_for('index'))
+            if user.role == 'student':
+                return redirect(url_for('index'))
+            return redirect(url_for('company_shifts'))
         flash(_('E-Mail oder Passwort ist falsch.'), 'danger')
     return render_template('login.html', form=form)
 
