@@ -214,6 +214,35 @@ def company_shifts():
             found_shifts.append(shift)
     return render_template('company_shifts.html', shifts=found_shifts)
 
+@app.route('/company/shifts/new', methods=['GET', 'POST'])
+@company_required
+def create_shift():
+    template_id = request.args.get('template', type=int)
+    repost_id = request.args.get('repost', type=int)
+
+    # Formular vorausfüllen
+    if template_id:
+        form = forms.ShiftForm(obj=get_own_template(template_id))
+    elif repost_id:
+        shift = get_own_shift(repost_id)
+        form = forms.ShiftForm(
+            obj=shift, start_time=shift.start.time(), end_time=shift.end.time())
+    else:
+        form = forms.ShiftForm(
+            district=g.user.default_district, hourly_wage=g.user.default_wage)
+
+    if form.validate_on_submit():
+        shift = Shift(company_id=g.user.id)
+        fill_shift(shift, form)
+        db.session.add(shift)
+        if form.save_template.data:
+            template = ShiftTemplate(company_id=g.user.id)
+            form.populate_obj(template)
+            db.session.add(template)
+        db.session.commit()
+        flash(_('Schicht veröffentlicht.'), 'success')
+        return redirect(url_for('company_shifts'))
+    return render_template('form.html', form=form, heading=_('Neue Schicht'))
 
 
 
