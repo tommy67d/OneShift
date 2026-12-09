@@ -190,4 +190,18 @@ def get_own_template(id):
         abort(404)  
     return template 
 
+def fill_shift(shift, form):
+    shift.title = form.title.data.strip()
+    shift.activity = form.activity.data
+    shift.district = form.district.data
+    shift.language = form.language.data
+    shift.description = form.description.data
+    shift.hourly_wage = form.hourly_wage.data
+    shift.positions = form.positions.data
+    shift.start = datetime.combine(form.date.data, form.start_time.data)
+    shift.end = datetime.combine(form.date.data, form.end_time.data)
+    # Schicht ist Nachtschicht, Endzeit ist nächster Tag
+    if shift.end <= shift.start:
+        shift.end = shift.end + timedelta(days=1)
+
 
