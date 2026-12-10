@@ -21,8 +21,13 @@
           {% if not g.user %}
             {{ render_nav_item('login', _('Anmelden')) }}
           {% else %}
-            {# Menüpunkte je Rolle kommen hier rein #}
-            {{ render_nav_item('profile', _('Profil')) }}
+             {% if g.user.role == 'student' %}
+             {% else %}
+               {{ render_nav_item('company_shifts', _('Meine Schichten')) }}
+               {{ render_nav_item('create_shift', _('Schicht erstellen')) }}
+               {{ render_nav_item('shift_templates', _('Vorlagen')) }}
+             {% endif %}
+             {{ render_nav_item('profile', _('Profil')) }}
             <li class="nav-item">
               <form action="{{ url_for('logout') }}" method="post">
                 <button class="nav-link">{{ _('Abmelden') }}</button>

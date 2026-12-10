@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from functools import wraps
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
@@ -13,7 +14,7 @@ bootstrap = Bootstrap5(app)
 
 
 import forms
-from db import User, db
+from db import User, db, Shift, ShiftTemplate
 from translations import _
 
 # in allen Templates verfügbar
@@ -90,8 +91,9 @@ def login():
         if user and user.check_password(form.password.data):
             session.clear()
             session['user_id'] = user.id
-            # ab Schritt 4 und 5: auf die eigene Startseite je Rolle
-            return redirect(url_for('index'))
+            if user.role == 'student':
+                return redirect(url_for('index'))
+            return redirect(url_for('company_shifts'))
         flash(_('E-Mail oder Passwort ist falsch.'), 'danger')
     return render_template('login.html', form=form)
 
@@ -169,3 +171,164 @@ def company_profile():
         flash(_('Profil gespeichert.'), 'success')
         return redirect(url_for('profile'))
     return render_template('profile.html', form=form)
+
+def get_shift(id):  
+    shift = db.session.get(Shift, id) 
+    if shift is None: 
+        abort(404)  
+    return shift 
+
+def get_own_shift(id):   
+    shift = get_shift(id) 
+    if shift.company_id != g.user.id:  
+        abort(404)  
+    return shift
+
+def get_own_template(id):  
+    template = db.session.get(ShiftTemplate, id)  
+    if template is None or template.company_id != g.user.id:  
+        abort(404)  
+    return template 
+
+def fill_shift(shift, form):
+    shift.title = form.title.data.strip()
+    shift.activity = form.activity.data
+    shift.district = form.district.data
+    shift.language = form.language.data
+    shift.description = form.description.data
+    shift.hourly_wage = form.hourly_wage.data
+    shift.positions = form.positions.data
+    shift.start = datetime.combine(form.date.data, form.start_time.data)
+    shift.end = datetime.combine(form.date.data, form.end_time.data)
+    # Schicht ist Nachtschicht, Endzeit ist nächster Tag
+    if shift.end <= shift.start:
+        shift.end = shift.end + timedelta(days=1)
+
+@app.route('/company/shifts')
+@company_required
+def company_shifts():
+    status = request.args.get('status', '')
+    found_shifts = []
+    for shift in g.user.shifts:
+        if status == '' or shift.get_status() == status:
+            found_shifts.append(shift)
+    return render_template('company_shifts.html', shifts=found_shifts)
+
+@app.route('/company/shifts/new', methods=['GET', 'POST'])
+@company_required
+def create_shift():
+    template_id = request.args.get('template', type=int)
+    repost_id = request.args.get('repost', type=int)
+
+    # Formular vorausfüllen
+    if template_id:
+        form = forms.ShiftForm(obj=get_own_template(template_id))
+    elif repost_id:
+        shift = get_own_shift(repost_id)
+        form = forms.ShiftForm(
+            obj=shift, start_time=shift.start.time(), end_time=shift.end.time())
+    else:
+        form = forms.ShiftForm(
+            district=g.user.default_district, hourly_wage=g.user.default_wage)
+
+    if form.validate_on_submit():
+        shift = Shift(company_id=g.user.id)
+        fill_shift(shift, form)
+        db.session.add(shift)
+        if form.save_template.data:
+            template = ShiftTemplate(company_id=g.user.id)
+            form.populate_obj(template)
+            db.session.add(template)
+        db.session.commit()
+        flash(_('Schicht veröffentlicht.'), 'success')
+        return redirect(url_for('company_shifts'))
+    return render_template('form.html', form=form, heading=_('Neue Schicht'))
+
+# Edit Shift
+@app.route('/company/shifts/<int:id>/edit', methods=['GET', 'POST'])
+@company_required
+def edit_shift(id):
+    shift = get_own_shift(id)
+    if shift.get_status() == 'past':
+        abort(404)
+    form = forms.ShiftForm(
+        obj=shift, date=shift.start.date(), start_time=shift.start.time(),
+        end_time=shift.end.time())
+    del form.save_template
+    if form.validate_on_submit():
+        confirmed = shift.count_bookings('confirmed')
+        changed = (
+            form.date.data != shift.start.date()
+            or form.start_time.data != shift.start.time()
+            or form.end_time.data != shift.end.time()
+            or form.district.data != shift.district
+            or form.hourly_wage.data != shift.hourly_wage
+        )
+        if confirmed > 0 and changed:
+            flash(_('Zeit, Ort und Lohn sind fest, weil bereits jemand bestätigt ist.'), 'danger')
+        elif form.positions.data < confirmed:
+            flash(_('Es sind bereits mehr Personen bestätigt.'), 'danger')
+        else:
+            fill_shift(shift, form)
+            db.session.commit()
+            flash(_('Schicht gespeichert.'), 'success')
+            return redirect(url_for('company_shifts'))
+    return render_template('form.html', form=form, heading=_('Schicht bearbeiten'))
+
+@app.route('/company/shifts/<int:id>/cancel', methods=['POST'])
+@company_required
+def cancel_shift(id):
+    shift = get_own_shift(id)
+    if shift.get_status() == 'past':
+        flash(_('Diese Schicht kann nicht mehr abgesagt werden.'), 'danger')
+    else:
+        shift.cancelled = True
+        db.session.commit()
+        flash(_('Schicht abgesagt.'), 'success')
+    return redirect(url_for('company_shifts'))
+
+
+@app.route('/company/templates')
+@company_required
+def shift_templates():
+    return render_template('shift_templates.html', templates=g.user.templates)
+
+
+@app.route('/company/templates/new', methods=['GET', 'POST'])
+@company_required
+def create_template():
+    form = forms.ShiftTemplateForm(
+        district=g.user.default_district, hourly_wage=g.user.default_wage)
+    if form.validate_on_submit():
+        template = ShiftTemplate(company_id=g.user.id)
+        form.populate_obj(template)
+        db.session.add(template)
+        db.session.commit()
+        flash(_('Vorlage gespeichert.'), 'success')
+        return redirect(url_for('shift_templates'))
+    return render_template('form.html', form=form, heading=_('Neue Vorlage'))
+
+
+@app.route('/company/templates/<int:id>/edit', methods=['GET', 'POST'])
+@company_required
+def edit_template(id):
+    template = get_own_template(id)
+    form = forms.ShiftTemplateForm(obj=template)
+    if form.validate_on_submit():
+        form.populate_obj(template)
+        db.session.commit()
+        flash(_('Vorlage gespeichert.'), 'success')
+        return redirect(url_for('shift_templates'))
+    return render_template('form.html', form=form, heading=_('Vorlage bearbeiten'))
+
+
+@app.route('/company/templates/<int:id>/delete', methods=['POST'])
+@company_required
+def delete_template(id):
+    db.session.delete(get_own_template(id))
+    db.session.commit()
+    flash(_('Vorlage gelöscht.'), 'success')
+    return redirect(url_for('shift_templates'))
+
+
+

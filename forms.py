@@ -1,13 +1,15 @@
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
+from tabnanny import check
 
 from flask_wtf import FlaskForm
 from wtforms.fields import (DateField, DecimalField, EmailField, PasswordField, RadioField, SelectField,
-                            StringField, TextAreaField)
+                            StringField, TextAreaField, BooleanField, IntegerField, TimeField)
 from wtforms.validators import InputRequired, Length, NumberRange, Optional, Regexp, ValidationError
 
 from translations import _
 
+ACTIVITIES = ['Service', 'Bar', 'Küche', 'Garderobe', 'Einlass', 'Auf- und Abbau', 'Sonstiges']
 DISTRICTS = ['Charlottenburg', 'Friedrichshain', 'Hellersdorf', 'Hohenschönhausen', 'Köpenick', 'Kreuzberg',
              'Lichtenberg', 'Marzahn', 'Mitte', 'Neukölln', 'Pankow', 'Prenzlauer Berg', 'Reinickendorf',
              'Schöneberg', 'Spandau', 'Steglitz', 'Tempelhof', 'Tiergarten', 'Treptow', 'Wedding', 'Weißensee',
@@ -15,6 +17,7 @@ DISTRICTS = ['Charlottenburg', 'Friedrichshain', 'Hellersdorf', 'Hohenschönhaus
 
 INDUSTRIES = ['Gastronomie', 'Event', 'Hotel', 'Catering', 'Sonstiges']
 LEVELS = ['Grundkenntnisse', 'Gut', 'Fließend', 'Muttersprache']
+LANGUAGES = ['Deutsch', 'Englisch', 'Deutsch oder Englisch']
 
 not_blank = Regexp(r'.*\S', message='Bitte fülle dieses Feld aus.')
 
@@ -92,4 +95,38 @@ class CompanyProfileForm(BaseForm):
         check_wage(field.data, date.today())
 
 
-# weitere Formulare kommen hier rein
+class ShiftTemplateForm(BaseForm):
+    title = StringField('Titel', validators=[InputRequired(), Length(max=100), not_blank])
+    activity = SelectField(
+        'Tätigkeit', choices=make_choices('Bitte wählen', ACTIVITIES), validators=[InputRequired()])
+    start_time = TimeField('Von', validators=[InputRequired()])
+    end_time = TimeField('Bis', validators=[InputRequired()])
+    district = SelectField(
+        'Ort / Bezirk', choices=make_choices('Bitte wählen', DISTRICTS), validators=[InputRequired()])
+    hourly_wage = DecimalField('Stundenlohn (€)', validators=[InputRequired(), NumberRange(max=1000)])
+    positions = IntegerField('Benötigte Personen', default=1, validators=[
+        InputRequired(), NumberRange(min=1, max=100)])
+    language = SelectField('Benötigte Sprache', choices=[(value, value) for value in LANGUAGES])
+    description = TextAreaField('Beschreibung (optional)', default='', validators=[Length(max=2000)])
+
+    def validate_end_time(self, field):
+        if field.data and field.data == self.start_time.data:
+            raise ValidationError('Beginn und Ende dürfen nicht gleich sein.')
+
+    def validate_hourly_wage(self, field):
+        check_wage(field.data, date.today())
+
+        
+class ShiftForm(ShiftTemplateForm): 
+    date = DateField('Datum', validators=[InputRequired()])
+    save_template = BooleanField('Auch als Vorlage speichern') 
+
+    def validate_date(self, field):  
+        if field.data and self.start_time.data:
+            if datetime.combine(field.data, self.start_time.data) <= datetime.now():  
+                raise ValidationError('Der Beginn liegt in der Vergangenheit.')  
+    def validate_hourly_wage(self, field): 
+        check_wage(field.data, self.date.data or date.today())  
+
+
+# weitere Klassen:
