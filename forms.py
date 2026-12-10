@@ -129,4 +129,15 @@ class ShiftForm(ShiftTemplateForm):
         check_wage(field.data, self.date.data or date.today())  
 
 
-# weitere Klassen:
+class ShiftFilterForm(BaseForm):
+    class Meta:
+        csrf = False
+
+    date = DateField('Datum', validators=[Optional()])
+    district = SelectField('Bezirk', default='', choices=make_choices('Alle Bezirke', DISTRICTS))
+    activity = SelectField('Tätigkeit', default='', choices=make_choices('Alle', ACTIVITIES))
+    min_wage = DecimalField('Lohn ab (€/h)', validators=[Optional(), NumberRange(min=0, max=1000)])
+    language = SelectField('Sprache', default='', choices=make_choices('Alle', ['Deutsch', 'Englisch']))
+
+
+#### nix ändern hier!!!! 
