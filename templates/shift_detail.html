@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block HEADER %}
+<h1>{% block TITLE %}{{ shift.title }}{% endblock %}</h1>
+{% endblock %}
+
+{% block CONTENT %}
+<p><a href="{{ url_for('shifts') }}">{{ _('Zurück zu den Schichten') }}</a></p>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <p>{{ shift.company.name }}</p>
+      <ul>
+        <li>{{ _('Datum') }}: {{ shift.date_text() }}</li>
+        <li>{{ _('Uhrzeit') }}: {{ shift.time_text() }}</li>
+        <li>{{ _('Ort') }}: {{ shift.district }}</li>
+        <li>{{ _('Tätigkeit') }}: {{ _(shift.activity) }}</li>
+        <li>{{ _('Stundenlohn') }}: {{ shift.wage_text() }}</li>
+        <li>{{ _('Plätze') }}: {{ shift.free_spots() }} {{ _('von') }} {{ shift.positions }} {{ _('frei') }}</li>
+        <li>{{ _('Sprache') }}: {{ _(shift.language) }}</li>
+        {% if shift.company.industry %}
+          <li>{{ _('Branche') }}: {{ _(shift.company.industry) }}</li>
+        {% endif %}
+        {% if shift.company.street %}
+          <li>{{ _('Adresse') }}: {{ shift.company.street }}, {{ shift.company.postal_code }} {{ shift.company.district }}</li>
+        {% endif %}
+        {% if shift.company.contact_person %}
+          <li>{{ _('Ansprechperson') }}: {{ shift.company.contact_person }}</li>
+        {% endif %}
+      </ul>
+      <p>{{ shift.description }}</p>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card p-4">
+      <p>{{ _('Voraussichtlicher Verdienst') }}</p>
+      <p class="fs-2">{{ shift.earnings_text() }}</p>
+      {% if error %}
+        <p>{{ error }}</p>
+      {% elif g.user and g.user.role == 'student' %}
+        <form action="{{ url_for('book_shift', id=shift.id) }}" method="post">
+          <input type="submit" value="{{ _('Schicht anfragen') }}" class="btn btn-primary">
+        </form>
+      {% else %}
+        <p>{{ _('Melde dich als Studierende/r an, um diese Schicht anzufragen.') }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

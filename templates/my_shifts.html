@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block HEADER %}
+<h1>{% block TITLE %}{{ _('Meine Schichten') }}{% endblock %}</h1>
+{% endblock %}
+
+{% block CONTENT %}
+<p>
+  <a href="{{ url_for('my_shifts') }}">{{ _('Alle') }}</a> |
+  <a href="{{ url_for('my_shifts', status='requested') }}">{{ _('Angefragt') }}</a> |
+  <a href="{{ url_for('my_shifts', status='confirmed') }}">{{ _('Bestätigt') }}</a> |
+  <a href="{{ url_for('my_shifts', status='completed') }}">{{ _('Abgeschlossen') }}</a>
+</p>
+{% for booking in bookings %}
+  <div class="card p-4 mb-3">
+    <h2 class="h5"><a href="{{ url_for('shift_detail', id=booking.shift_id) }}">{{ booking.shift.title }}</a></h2>
+    <p class="text-muted">
+      {{ booking.shift.company.name }} · {{ booking.shift.date_text() }} · {{ booking.shift.time_text() }}
+    </p>
+    <p><strong>{{ booking.status_text() }}</strong></p>
+    {% if booking.can_cancel() %}
+      <details>
+        <summary>{{ _('Stornieren') }}</summary>
+        <form action="{{ url_for('cancel_booking', id=booking.id) }}" method="post">
+          <input type="submit" value="{{ _('Wirklich stornieren') }}" class="btn btn-danger mt-2">
+        </form>
+      </details>
+    {% endif %}
+  </div>
+{% else %}
+  <p>{{ _('Keine Schichten vorhanden.') }}</p>
+{% endfor %}
+{% endblock %}
