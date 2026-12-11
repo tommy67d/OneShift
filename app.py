@@ -14,7 +14,7 @@ bootstrap = Bootstrap5(app)
 
 
 import forms
-from db import User, db, Shift, ShiftTemplate
+from db import User, db, Shift, ShiftTemplate, Booking
 from translations import _
 
 # in allen Templates verfügbar
@@ -92,7 +92,7 @@ def login():
             session.clear()
             session['user_id'] = user.id
             if user.role == 'student':
-                return redirect(url_for('index'))
+                return redirect(url_for('shifts'))
             return redirect(url_for('company_shifts'))
         flash(_('E-Mail oder Passwort ist falsch.'), 'danger')
     return render_template('login.html', form=form)
@@ -189,6 +189,122 @@ def get_own_template(id):
     if template is None or template.company_id != g.user.id:  
         abort(404)  
     return template 
+
+def has_overlap(student, shift, statuses):
+    for booking in student.bookings:
+        other = booking.shift
+        if other.id == shift.id or other.cancelled:
+            continue
+        if booking.status not in statuses:
+            continue
+        if other.start < shift.end and other.end > shift.start:
+            return True
+    return False
+
+
+def booking_error(shift):
+    if shift.cancelled:
+        return _('Diese Schicht wurde abgesagt.')
+    if shift.start <= datetime.now():
+        return _('Diese Schicht hat bereits begonnen.')
+    for booking in g.user.bookings:
+        if booking.shift_id == shift.id:
+            return _('Du hast diese Schicht bereits angefragt.')
+    if shift.free_spots() <= 0:
+        return _('Diese Schicht ist bereits besetzt.')
+    if g.user.enrolled_until is None or g.user.enrolled_until < shift.start.date():
+        return _('Du musst am Tag der Schicht immatrikuliert sein. Bitte aktualisiere dein Profil.')
+    if has_overlap(g.user, shift, ['requested', 'confirmed']):
+        return _('Du hast zu dieser Zeit bereits eine andere Schicht.')
+    return None
+
+
+def matches_filter(shift, form):
+    if form.date.data and shift.start.date() != form.date.data:
+        return False
+    if form.district.data and shift.district != form.district.data:
+        return False
+    if form.activity.data and shift.activity != form.activity.data:
+        return False
+    if form.min_wage.data and shift.hourly_wage < form.min_wage.data:
+        return False
+    # passt auch bei "Deutsch oder Englisch"
+    if form.language.data and form.language.data not in shift.language:
+        return False
+    return True
+
+
+def open_shifts(form):
+    valid = form.validate()
+    found_shifts = []
+    for shift in db.session.execute(db.select(Shift).order_by(Shift.start)).scalars():
+        if shift.get_status() != 'open':
+            continue
+        if valid and not matches_filter(shift, form):
+            continue
+        found_shifts.append(shift)
+    return found_shifts
+
+
+@app.route('/shifts')
+def shifts():
+    form = forms.ShiftFilterForm(request.args)
+    return render_template('shifts.html', shifts=open_shifts(form), form=form)
+
+
+@app.route('/shifts/<int:id>')
+def shift_detail(id):
+    shift = get_shift(id)
+    error = None
+    if g.user and g.user.role == 'student':
+        error = booking_error(shift)
+    return render_template('shift_detail.html', shift=shift, error=error)
+
+
+@app.route('/shifts/<int:id>/book', methods=['POST'])
+@student_required
+def book_shift(id):
+    shift = get_shift(id)
+    error = booking_error(shift)
+    if error:
+        flash(error, 'danger')
+        return redirect(url_for('shift_detail', id=id))
+    db.session.add(Booking(shift_id=shift.id, student_id=g.user.id))
+    db.session.commit()
+    flash(_('Schicht angefragt. Das Unternehmen bestätigt deine Anfrage.'), 'success')
+    return redirect(url_for('my_shifts'))
+
+
+def get_own_booking(id):
+    booking = db.session.get(Booking, id)
+    if booking is None or booking.student_id != g.user.id:
+        abort(404)
+    return booking
+
+
+@app.route('/my-shifts')
+@student_required
+def my_shifts():
+    status = request.args.get('status', '')
+    bookings = []
+    for booking in g.user.bookings:
+        if status == '' or booking.get_status() == status:
+            bookings.append(booking)
+    return render_template('my_shifts.html', bookings=bookings)
+
+
+@app.route('/bookings/<int:id>/cancel', methods=['POST'])
+@student_required
+def cancel_booking(id):
+    booking = get_own_booking(id)
+    if booking.can_cancel():
+        db.session.delete(booking)
+        db.session.commit()
+        flash(_('Schicht storniert.'), 'success')
+    else:
+        flash(_('Stornieren ist nur bis 24 Stunden vor Beginn möglich.'), 'danger')
+    return redirect(url_for('my_shifts'))
+
 
 def fill_shift(shift, form):
     shift.title = form.title.data.strip()
@@ -308,7 +424,6 @@ def create_template():
         return redirect(url_for('shift_templates'))
     return render_template('form.html', form=form, heading=_('Neue Vorlage'))
 
-
 @app.route('/company/templates/<int:id>/edit', methods=['GET', 'POST'])
 @company_required
 def edit_template(id):
@@ -329,6 +444,3 @@ def delete_template(id):
     db.session.commit()
     flash(_('Vorlage gelöscht.'), 'success')
     return redirect(url_for('shift_templates'))
-
-
-
