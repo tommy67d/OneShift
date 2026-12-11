@@ -123,6 +123,41 @@ EN = {
     'Schicht veröffentlicht.': 'Shift published.',
     'Vorlage gelöscht.': 'Template deleted.',
     'Vorlage gespeichert.': 'Template saved.',
+    'Adresse': 'Address',
+    'Alle Bezirke': 'All districts',
+    'Details': 'Details',
+    'Diese Schicht hat bereits begonnen.': 'This shift has already started.',
+    'Diese Schicht ist bereits besetzt.': 'This shift is already filled.',
+    'Diese Schicht wurde abgesagt.': 'This shift was cancelled.',
+    'Du hast diese Schicht bereits angefragt.': 'You have already requested this shift.',
+    'Du hast zu dieser Zeit bereits eine andere Schicht.': 'You already have another shift at this time.',
+    'Du musst am Tag der Schicht immatrikuliert sein. Bitte aktualisiere dein Profil.':
+    'You must be enrolled on the day of the shift. Please update your profile.',
+    'Ergebnisse': 'Results',
+    'Filter anwenden': 'Apply filters',
+    'Filter ungültig, es werden alle Schichten angezeigt.': 'Invalid filter, showing all shifts.',
+    'Keine passenden Schichten gefunden.': 'No matching shifts found.',
+    'Lohn ab (€/h)': 'Wage from (€/h)',
+    'Melde dich als Studierende/r an, um diese Schicht anzufragen.':
+    'Log in as a student to request this shift.',
+    'Offene Schichten': 'Open shifts',
+    'Ort': 'Location',
+    'Plätze': 'Spots',
+    'Schicht anfragen': 'Request shift',
+    'Schicht angefragt. Das Unternehmen bestätigt deine Anfrage.':
+    'Shift requested. The company will confirm your request.',
+    'Schicht storniert.': 'Shift cancelled.',
+    'Schichten finden': 'Find shifts',
+    'Sprache': 'Language',
+    'Stornieren': 'Cancel',
+    'Stornieren ist nur bis 24 Stunden vor Beginn möglich.':
+    'You can only cancel up to 24 hours before the start.',
+    'Stundenlohn': 'Hourly wage',
+    'Uhrzeit': 'Time',
+    'Voraussichtlicher Verdienst': 'Expected earnings',
+    'Wirklich stornieren': 'Really cancel',
+    'Zurück zu den Schichten': 'Back to shifts',
+    'frei': 'free',
 }
 
 

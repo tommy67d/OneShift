@@ -19,9 +19,12 @@
       <div class="collapse navbar-collapse" id="navbar">
         <ul class="navbar-nav ms-auto">
           {% if not g.user %}
+            {{ render_nav_item('shifts', _('Schichten finden')) }}
             {{ render_nav_item('login', _('Anmelden')) }}
           {% else %}
              {% if g.user.role == 'student' %}
+               {{ render_nav_item('shifts', _('Schichten finden')) }}
+               {{ render_nav_item('my_shifts', _('Meine Schichten')) }}
              {% else %}
                {{ render_nav_item('company_shifts', _('Meine Schichten')) }}
                {{ render_nav_item('create_shift', _('Schicht erstellen')) }}
