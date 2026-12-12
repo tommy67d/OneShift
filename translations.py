@@ -158,6 +158,18 @@ EN = {
     'Wirklich stornieren': 'Really cancel',
     'Zurück zu den Schichten': 'Back to shifts',
     'frei': 'free',
+    'Anfragen': 'Requests',
+    'Anfragen und Stunden': 'Requests and hours',
+    'Zurück zu meinen Schichten': 'Back to my shifts',
+    'Kontakt': 'Contact',
+    'Keine Anfragen.': 'No requests.',
+    'Bestätigen': 'Confirm',
+    'Ablehnen': 'Reject',
+    'Anfrage bestätigt.': 'Request confirmed.',
+    'Anfrage abgelehnt.': 'Request rejected.',
+    'Diese Anfrage kann nicht mehr bearbeitet werden.': 'This request can no longer be changed.',
+    'Diese Person hat zu dieser Zeit bereits eine andere Schicht.':
+    'This person already has another shift at this time.',
 }
 
 
