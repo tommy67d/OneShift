@@ -128,7 +128,19 @@ class ShiftForm(ShiftTemplateForm):
     def validate_hourly_wage(self, field): 
         check_wage(field.data, self.date.data or date.today())  
 
+class HoursForm(BaseForm):
+    hours_worked = DecimalField('Stunden', validators=[InputRequired(), NumberRange(min=0, max=24)])
 
+
+class RatingForm(BaseForm):
+    rating = SelectField('Bewertung', validators=[InputRequired()], choices=[
+        ('', 'Bitte wählen'), ('5', '★★★★★'), ('4', '★★★★'), ('3', '★★★'), ('2', '★★'), ('1', '★')])
+    comment = TextAreaField('Kommentar (optional)', validators=[Length(max=1000)])
+
+
+class TipForm(BaseForm):
+    tip = DecimalField('Trinkgeld', validators=[Optional(), NumberRange(min=0, max=1000)])
+    
 class ShiftFilterForm(BaseForm):
     class Meta:
         csrf = False
