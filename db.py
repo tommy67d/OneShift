@@ -60,6 +60,28 @@ class User(db.Model):
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
 
+    
+    def get_reviews(self):
+        reviews = []
+        for booking in self.bookings:
+            if booking.rating_of_student:
+                reviews.append((booking.rating_of_student, booking.comment_of_student))
+        for shift in self.shifts:
+            for booking in shift.bookings:
+                if booking.rating_of_company:
+                    reviews.append((booking.rating_of_company, booking.comment_of_company))
+        return reviews
+
+    def rating_text(self):
+        reviews = self.get_reviews()
+        if not reviews:
+            return _('Noch keine Bewertungen')
+        stars = 0
+        for rating, comment in reviews:
+            stars += rating
+        average = round(stars / len(reviews), 1)
+        return f'★ {average} ({len(reviews)})'
+
 
 class ShiftTemplate(db.Model):
     id = db.Column(db.Integer, primary_key=True, index=True)
@@ -169,6 +191,14 @@ class Booking(db.Model):
             return False
         return self.shift.start - datetime.now() >= timedelta(hours=24)
 
+    def wage(self):
+        return round(self.hours_worked * self.shift.hourly_wage, 2)
+
+    def wage_text(self):
+        return euro(self.wage())
+
+    def total_text(self):
+        return euro(self.wage() + (self.tip or 0))
 
 with app.app_context():
     db.create_all()

@@ -170,6 +170,25 @@ EN = {
     'Diese Anfrage kann nicht mehr bearbeitet werden.': 'This request can no longer be changed.',
     'Diese Person hat zu dieser Zeit bereits eine andere Schicht.':
     'This person already has another shift at this time.',
+    'Abgeschlossene Schichten': 'Completed shifts',
+    'Bestätigte Stunden': 'Confirmed hours',
+    'Bewerten': 'Review',
+    'Bewertung': 'Review',
+    'Bewertung gespeichert.': 'Review saved.',
+    'Bewertungen': 'Reviews',
+    'Gesamt': 'Total',
+    'Kommentar (optional)': 'Comment (optional)',
+    'Lohn': 'Wage',
+    'Noch keine Bewertungen': 'No reviews yet',
+    'Noch keine bestätigten Stunden.': 'No confirmed hours yet.',
+    'Stunden': 'Hours',
+    'Stunden bestätigen': 'Confirm hours',
+    'Stunden bestätigt.': 'Hours confirmed.',
+    'Trinkgeld': 'Tip',
+    'Trinkgeld eintragen': 'Enter tip',
+    'Trinkgeld gespeichert.': 'Tip saved.',
+    'Verdienst': 'Earnings',
+    'von 5 Sternen': 'of 5 stars',
 }
 
 
