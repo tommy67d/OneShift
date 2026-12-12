@@ -444,3 +444,89 @@ def delete_template(id):
     db.session.commit()
     flash(_('Vorlage gelöscht.'), 'success')
     return redirect(url_for('shift_templates'))
+
+
+# Anfragen, Stunden, Bewertungen
+
+def get_company_booking(id):
+    booking = db.session.get(Booking, id)
+    if booking is None or booking.shift.company_id != g.user.id:
+        abort(404)
+    return booking
+
+
+@app.route('/company/shifts/<int:id>/requests')
+@company_required
+def shift_requests(id):
+    return render_template('shift_requests.html', shift=get_own_shift(id))
+
+
+@app.route('/company/bookings/<int:id>/confirm', methods=['POST'])
+@company_required
+def confirm_booking(id):
+    booking = get_company_booking(id)
+    if booking.get_status() != 'requested':
+        flash(_('Diese Anfrage kann nicht mehr bearbeitet werden.'), 'danger')
+    elif booking.shift.free_spots() <= 0:
+        flash(_('Diese Schicht ist bereits besetzt.'), 'danger')
+    elif has_overlap(booking.student, booking.shift, ['confirmed']):
+        flash(_('Diese Person hat zu dieser Zeit bereits eine andere Schicht.'), 'danger')
+    else:
+        booking.status = 'confirmed'
+        db.session.commit()
+        flash(_('Anfrage bestätigt.'), 'success')
+    return redirect(url_for('shift_requests', id=booking.shift_id))
+
+
+@app.route('/company/bookings/<int:id>/reject', methods=['POST'])
+@company_required
+def reject_booking(id):
+    booking = get_company_booking(id)
+    if booking.get_status() != 'requested':
+        flash(_('Diese Anfrage kann nicht mehr bearbeitet werden.'), 'danger')
+    else:
+        booking.status = 'rejected'
+        db.session.commit()
+        flash(_('Anfrage abgelehnt.'), 'success')
+    return redirect(url_for('shift_requests', id=booking.shift_id))
+
+
+# REST-API
+
+def shift_to_dict(shift):
+    return {
+        'id': shift.id,
+        'title': shift.title,
+        'company': shift.company.name,
+        'activity': shift.activity,
+        'district': shift.district,
+        'language': shift.language,
+        'description': shift.description,
+        'start': shift.start.isoformat(),
+        'end': shift.end.isoformat(),
+        'hourly_wage': float(shift.hourly_wage),
+        'positions': shift.positions,
+        'free_spots': shift.free_spots(),
+    }
+
+
+@app.route('/api/shifts')
+def api_shifts():
+    form = forms.ShiftFilterForm(request.args)
+    found_shifts = open_shifts(form)
+    if form.errors:
+        return {'errors': form.errors}, 400
+    return [shift_to_dict(shift) for shift in found_shifts]
+
+
+@app.route('/api/bookings')
+@student_required
+def api_bookings():
+    result = []
+    for booking in g.user.bookings:
+        result.append({
+            'id': booking.id,
+            'status': booking.get_status(),
+            'shift': shift_to_dict(booking.shift),
+        })
+    return result

@@ -23,7 +23,7 @@
       {% if shift.cancelled %} · <strong>{{ _('Abgesagt') }}</strong>{% endif %}
     </p>
     <div>
-      {# Schritt 6: Button „Anfragen und Stunden“ #}
+      <a class="btn btn-outline-primary" href="{{ url_for('shift_requests', id=shift.id) }}">{{ _('Anfragen und Stunden') }}</a>
       {% if shift.get_status() == 'past' %}
         <a class="btn btn-primary" href="{{ url_for('create_shift', repost=shift.id) }}">{{ _('Erneut ausschreiben') }}</a>
       {% else %}

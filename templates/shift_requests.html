@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block HEADER %}
+<h1>{% block TITLE %}{{ _('Anfragen') }}: {{ shift.title }}{% endblock %}</h1>
+{% endblock %}
+
+{% block CONTENT %}
+<p><a href="{{ url_for('company_shifts') }}">{{ _('Zurück zu meinen Schichten') }}</a></p>
+<p class="text-muted">
+  {{ shift.date_text() }} · {{ shift.time_text() }} ·
+  {{ shift.count_bookings('confirmed') }} {{ _('von') }} {{ shift.positions }} {{ _('besetzt') }}
+</p>
+{% for booking in shift.bookings %}
+  <div class="card p-4 mb-3">
+    <h2 class="h5">{{ booking.student.name }}</h2>
+    <p>
+      {# Schritt 7: Bewertung #}
+      {% for language, level in booking.student.languages.items() %}
+        {% if level %} · {{ _(language) }}: {{ _(level) }}{% endif %}
+      {% endfor %}
+    </p>
+    {% if booking.student.about %}
+      <p>{{ booking.student.about }}</p>
+    {% endif %}
+    {% if booking.status == 'confirmed' %}
+      <p>{{ _('Kontakt') }}: {{ booking.student.email }} {{ booking.student.phone or '' }}</p>
+    {% endif %}
+    <p><strong>{{ booking.status_text() }}</strong></p>
+    {% if booking.get_status() == 'requested' %}
+      <div class="d-flex gap-2">
+        <form action="{{ url_for('confirm_booking', id=booking.id) }}" method="post">
+          <input type="submit" value="{{ _('Bestätigen') }}" class="btn btn-primary">
+        </form>
+        <form action="{{ url_for('reject_booking', id=booking.id) }}" method="post">
+          <input type="submit" value="{{ _('Ablehnen') }}" class="btn btn-outline-danger">
+        </form>
+      </div>
+    {# Schritt 7: Stunden bestätigen und bewerten #}
+    {% endif %}
+  </div>
+{% else %}
+  <p>{{ _('Keine Anfragen.') }}</p>
+{% endfor %}
+{% endblock %}
