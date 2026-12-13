@@ -25,6 +25,9 @@
           <input type="submit" value="{{ _('Wirklich stornieren') }}" class="btn btn-danger mt-2">
         </form>
       </details>
+      {% elif booking.get_status() == 'completed' and not booking.rating_of_company %}
+        <div><a class="btn btn-outline-primary" href="{{ url_for('rate_company', id=booking.id) }}">{{ _
+        ('Bewerten') }}</a></div>
     {% endif %}
   </div>
 {% else %}

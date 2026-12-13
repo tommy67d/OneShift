@@ -14,7 +14,7 @@ bootstrap = Bootstrap5(app)
 
 
 import forms
-from db import User, db, Shift, ShiftTemplate, Booking
+from db import User, db, Shift, ShiftTemplate, Booking, euro
 from translations import _
 
 # in allen Templates verfügbar
@@ -306,6 +306,40 @@ def cancel_booking(id):
     return redirect(url_for('my_shifts'))
 
 
+@app.route('/earnings')
+@student_required
+def earnings():
+    bookings = []
+    hours = 0
+    wage = 0
+    tip = 0
+    for booking in g.user.bookings:
+        if booking.hours_worked is not None:
+            bookings.append(booking)
+            hours += booking.hours_worked
+            wage += booking.wage()
+            tip += booking.tip or 0
+    return render_template(
+        'earnings.html', bookings=bookings, hours=hours, wage=euro(wage), tip=euro(tip),
+        total=euro(wage + tip)
+    )
+
+
+@app.route('/bookings/<int:id>/tip', methods=['GET', 'POST'])
+@student_required
+def save_tip(id):
+    booking = get_own_booking(id)
+    if booking.hours_worked is None:
+        abort(404)
+    form = forms.TipForm(obj=booking)
+    if form.validate_on_submit():
+        booking.tip = form.tip.data
+        db.session.commit()
+        flash(_('Trinkgeld gespeichert.'), 'success')
+        return redirect(url_for('earnings'))
+    return render_template('form.html', form=form, heading=_('Trinkgeld eintragen'))
+
+
 def fill_shift(shift, form):
     shift.title = form.title.data.strip()
     shift.activity = form.activity.data
@@ -490,6 +524,53 @@ def reject_booking(id):
         flash(_('Anfrage abgelehnt.'), 'success')
     return redirect(url_for('shift_requests', id=booking.shift_id))
 
+
+@app.route('/company/bookings/<int:id>/hours', methods=['GET', 'POST'])
+@company_required
+def save_hours(id):
+    booking = get_company_booking(id)
+    if booking.get_status() != 'completed':
+        abort(404)
+    form = forms.HoursForm(hours_worked=booking.shift.hours())
+    if form.validate_on_submit():
+        booking.hours_worked = form.hours_worked.data
+        db.session.commit()
+        flash(_('Stunden bestätigt.'), 'success')
+        return redirect(url_for('shift_requests', id=booking.shift_id))
+    return render_template('form.html', form=form, heading=_('Stunden bestätigen'))
+
+
+@app.route('/bookings/<int:id>/rate', methods=['GET', 'POST'])
+@student_required
+def rate_company(id):
+    booking = get_own_booking(id)
+    if booking.get_status() != 'completed' or booking.rating_of_company:
+        abort(404)
+    form = forms.RatingForm()
+    if form.validate_on_submit():
+        booking.rating_of_company = int(form.rating.data)
+        booking.comment_of_company = form.comment.data
+        db.session.commit()
+        flash(_('Bewertung gespeichert.'), 'success')
+        return redirect(url_for('my_shifts'))
+    return render_template(
+        'form.html', form=form, heading=_('Bewerten') + ': ' + booking.shift.company.name)
+
+
+@app.route('/company/bookings/<int:id>/rate', methods=['GET', 'POST'])
+@company_required
+def rate_student(id):
+    booking = get_company_booking(id)
+    if booking.get_status() != 'completed' or booking.rating_of_student:
+        abort(404)
+    form = forms.RatingForm()
+    if form.validate_on_submit():
+        booking.rating_of_student = int(form.rating.data)
+        booking.comment_of_student = form.comment.data
+        db.session.commit()
+        flash(_('Bewertung gespeichert.'), 'success')
+        return redirect(url_for('shift_requests', id=booking.shift_id))
+    return render_template('form.html', form=form, heading=_('Bewerten') + ': ' + booking.student.name)
 
 # REST-API
 

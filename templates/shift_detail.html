@@ -9,7 +9,7 @@
 <div class="row g-4">
   <div class="col-lg-8">
     <div class="card p-4">
-      <p>{{ shift.company.name }}</p>
+      <p>{{ shift.company.name }} · {{ shift.company.rating_text() }}</p>
       <ul>
         <li>{{ _('Datum') }}: {{ shift.date_text() }}</li>
         <li>{{ _('Uhrzeit') }}: {{ shift.time_text() }}</li>
