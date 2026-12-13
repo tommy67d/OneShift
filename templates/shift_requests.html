@@ -14,7 +14,7 @@
   <div class="card p-4 mb-3">
     <h2 class="h5">{{ booking.student.name }}</h2>
     <p>
-      {# Schritt 7: Bewertung #}
+      {{ booking.student.rating_text() }}
       {% for language, level in booking.student.languages.items() %}
         {% if level %} · {{ _(language) }}: {{ _(level) }}{% endif %}
       {% endfor %}
@@ -35,7 +35,17 @@
           <input type="submit" value="{{ _('Ablehnen') }}" class="btn btn-outline-danger">
         </form>
       </div>
-    {# Schritt 7: Stunden bestätigen und bewerten #}
+      {% elif booking.get_status() == 'completed' %}
+        {% if booking.hours_worked is not none %}
+          <p>{{ _('Bestätigte Stunden') }}: {{ booking.hours_worked }}</p>
+        {% endif %}
+        <div>
+          <a class="btn btn-primary" href="{{ url_for('save_hours', id=booking.id) }}">{{ _('Stunden bestätigen') }}</a>
+          {% if not booking.rating_of_student %}
+            <a class="btn btn-outline-primary" href="{{ url_for('rate_student', id=booking.id) }}">{{ _('Bewerten') }}</a>
+          {% endif %}
+        </div>
+      </div>
     {% endif %}
   </div>
 {% else %}
