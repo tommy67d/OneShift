@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
 
 import click
 from flask_sqlalchemy import SQLAlchemy
@@ -214,3 +214,62 @@ def init_db():
 
 
 app.cli.add_command(init_db)
+
+
+# Passwort der Beispielkonten, nur zum lokalen Testen
+SAMPLE_PASSWORD = 'oneshift-test'
+
+
+@click.command('seed-db')
+def seed_db():
+    """Füllt eine leere Datenbank mit Beispieldaten."""
+    with app.app_context():
+        if db.session.execute(db.select(User)).first():
+            print('Datenbank ist nicht leer.')
+            return
+
+        enrolled_until = date.today() + timedelta(days=365)
+        lena = User(name='Lena M.', email='lena@beispiel.de', role='student', enrolled_until=enrolled_until,
+                    languages={'Deutsch': 'Muttersprache', 'Englisch': 'Fließend'},
+                    about='Erfahrung im Service und an der Kasse.')
+        sara = User(name='Sara A.', email='sara@beispiel.de', role='student', enrolled_until=enrolled_until,
+                    languages={'Englisch': 'Muttersprache'})
+        cafe = User(name='Café Lindenblatt', email='cafe@beispiel.de', role='company', industry='Gastronomie',
+                    postal_code='10997', district='Kreuzberg', default_district='Kreuzberg', default_wage=15)
+        bar = User(name='Kulturbar Ost', email='bar@beispiel.de', role='company', industry='Gastronomie',
+                   district='Neukölln')
+        for user in [lena, sara, cafe, bar]:
+            user.set_password(SAMPLE_PASSWORD)
+
+        today = datetime.combine(date.today(), time(0))
+        brunch = Shift(
+            company=cafe, title='Service-Aushilfe Brunch', activity='Service', district='Kreuzberg',
+            language='Deutsch', description='Gäste bedienen, Tische abräumen, Kasse.', hourly_wage=15, positions=2,
+            start=today + timedelta(days=7, hours=9), end=today + timedelta(days=7, hours=15))
+        konzert = Shift(
+            company=bar, title='Barhilfe Konzertabend', activity='Bar', district='Neukölln',
+            language='Englisch', description='Getränke ausgeben, Gläser spülen.', hourly_wage=15.5, positions=2,
+            start=today + timedelta(days=7, hours=19), end=today + timedelta(days=8))
+        kueche = Shift(
+            company=cafe, title='Küchenhilfe Mittag', activity='Küche', district='Kreuzberg',
+            language='Deutsch oder Englisch', description='Vorbereiten und spülen.', hourly_wage=14.75, positions=2,
+            start=today + timedelta(days=10, hours=11), end=today + timedelta(days=10, hours=15))
+        fruehstueck = Shift(
+            company=cafe, title='Service Frühstück', activity='Service', district='Kreuzberg',
+            language='Deutsch', description='Frühstück servieren.', hourly_wage=15, positions=1,
+            start=today - timedelta(days=5) + timedelta(hours=8),
+            end=today - timedelta(days=5) + timedelta(hours=14))
+        vorlage = ShiftTemplate(
+            company=cafe, title='Service Brunch', activity='Service', district='Kreuzberg', language='Deutsch',
+            start_time=time(9), end_time=time(15), hourly_wage=15, positions=2)
+
+        db.session.add_all([lena, sara, cafe, bar, brunch, konzert, kueche, fruehstueck, vorlage])
+        db.session.add(Booking(shift=brunch, student=sara, status='confirmed'))
+        db.session.add(Booking(shift=konzert, student=lena, status='requested'))
+        db.session.add(Booking(shift=kueche, student=sara, status='requested'))
+        db.session.add(Booking(shift=fruehstueck, student=lena, status='confirmed'))
+        db.session.commit()
+    print('Beispieldaten angelegt.')
+
+
+app.cli.add_command(seed_db)
