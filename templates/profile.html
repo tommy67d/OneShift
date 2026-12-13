@@ -6,7 +6,7 @@
 {% endblock %}
 
 {% block CONTENT %}
-<p class="text-muted">{{ g.user.email }}</p>
+<p class="text-muted">{{ g.user.email }} · {{ g.user.rating_text() }}</p>
 <form method="post" class="card p-4">
   {{ form.csrf_token }}
   {% for field in form %}
@@ -16,4 +16,12 @@
   {% endfor %}
   <div><input type="submit" value="{{ _('Speichern') }}" class="btn btn-primary"></div>
 </form>
+<h2 class="mt-4">{{ _('Bewertungen') }}</h2>
+<ul>
+  {% for rating, comment in g.user.get_reviews() %}
+    <li>{{ rating }} {{ _('von 5 Sternen') }} {% if comment %}– {{ comment }}{% endif %}</li>
+  {% else %}
+    <li>{{ _('Noch keine Bewertungen') }}</li>
+  {% endfor %}
+</ul>
 {% endblock %}
