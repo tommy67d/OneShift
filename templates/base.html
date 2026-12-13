@@ -25,6 +25,7 @@
              {% if g.user.role == 'student' %}
                {{ render_nav_item('shifts', _('Schichten finden')) }}
                {{ render_nav_item('my_shifts', _('Meine Schichten')) }}
+               {{ render_nav_item('earnings', _('Verdienst')) }}
              {% else %}
                {{ render_nav_item('company_shifts', _('Meine Schichten')) }}
                {{ render_nav_item('create_shift', _('Schicht erstellen')) }}
