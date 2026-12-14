@@ -38,3 +38,6 @@ Vergangene Schicht „erneut ausschreiben“
 Eigene Schichten bearbeiten und absagen
 Validierung: Mindestlohn, kein Datum in der Vergangenheit
 
+- [03: Vorlagen als eigene Tabelle oder als markierte Schicht?](../design-decisions/dd-03.md)
+- [04: Schicht absagen oder ganz löschen?](../design-decisions/dd-04.md)
+
