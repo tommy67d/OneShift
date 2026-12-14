@@ -169,3 +169,18 @@ def company_profile():
         flash(_('Profil gespeichert.'), 'success')
         return redirect(url_for('profile'))
     return render_template('profile.html', form=form)
+
+class Company(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
+    name = db.Column(db.String(120), nullable=False)
+    industry = db.Column(db.String(120))
+   
+    def find_user(email):
+    user = User.query.filter_by(email=email).first()
+
+    if user:
+        return user
+
+    return Company.query.filter_by(email=email).first()
