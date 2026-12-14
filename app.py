@@ -237,7 +237,11 @@ def matches_filter(shift, form):
 def open_shifts(form):
     valid = form.validate()
     found_shifts = []
-    for shift in db.session.execute(db.select(Shift).order_by(Shift.start)).scalars():
+    query = db.select(Shift).where(Shift.start > datetime.now(), Shift.cancelled.is_(False))
+    if valid and form.district.data:
+        query = query.where(Shift.district == form.district.data)
+    query = query.order_by(Shift.start)
+    for shift in db.session.execute(query).scalars():
         if shift.get_status() != 'open':
             continue
         if valid and not matches_filter(shift, form):
