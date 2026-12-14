@@ -8,6 +8,7 @@ Die Plattform, auf der Gastronomie und Eventbetriebe kurzfristig studentische Au
 ## Documentation Contents
 
 - [Value Proposition](01-value-proposition.md)
+- [Data Model](02-data-model.md)
 - [Target Scope](target-scope.md)
 - [Contributors](contributors/README.md)
 ---
