@@ -26,7 +26,7 @@ OneShift ist auf Deutsch und Englisch nutzbar, und jede Schicht zeigt, welche Sp
 
 ### Solution for the Demand Side
 
-Betriebe erstellen eine Schicht für einen bestimmten Tag mit Uhrzeit, Tätigkeit und Stundenlohn. So decken sie gezielt kurzfristige Lücken oder Spitzen ab, z.B. einen Krankheitsausfall oder ein großes Event, ohne jemanden langfristig einstellen zu müssen. Mit einem Inserat erreichen sie viele verfügbare Studierende, statt Leute einzeln anzuschreiben.
+Betriebe erstellen eine Schicht für einen bestimmten Tag mit Uhrzeit, Tätigkeit und Stundenlohn. So decken sie gezielt kurzfristige Lücken oder Spitzen ab, z.B. einen Krankheitsausfall oder ein großes Event, ohne jemanden langfristig einstellen zu müssen. 
 Mit einem Inserat erreichen sie viele verfügbare Studierende, statt Leute einzeln anzuschreiben.
 Der Aufwand für den Betrieb muss minimal sein, denn wer kurzfristig Personal sucht, hat keine Zeit für lange Formulare. Wiederkehrende Schichten werden deshalb als Vorlage gespeichert, vergangene Schichten können mit einem Klick erneut ausgeschrieben werden.
 Ziel: eine Schicht in unter einer Minute ausschreiben.
@@ -59,4 +59,4 @@ Ein Betrieb stellt eine offene Schicht ein, eine Studentin fragt sie an, und der
 
 ## Initial Target Scope (as per Assignment)
 
-Siehe [Target Scope](target-scope.md). -> Folgt noch 
+Siehe [Target Scope](target-scope.md). 
