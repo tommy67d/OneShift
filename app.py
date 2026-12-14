@@ -269,7 +269,7 @@ def book_shift(id):
     if error:
         flash(error, 'danger')
         return redirect(url_for('shift_detail', id=id))
-    db.session.add(Booking(shift_id=shift.id, student_id=g.user.id))
+    db.session.add(Booking(shift_id=shift.id, student_id=g.user.id, status='confirmed'))
     db.session.commit()
     flash(_('Schicht angefragt. Das Unternehmen bestätigt deine Anfrage.'), 'success')
     return redirect(url_for('my_shifts'))
