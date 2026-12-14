@@ -432,7 +432,7 @@ def cancel_shift(id):
     if shift.get_status() == 'past':
         flash(_('Diese Schicht kann nicht mehr abgesagt werden.'), 'danger')
     else:
-        shift.cancelled = True
+        db.session.delete(shift)
         db.session.commit()
         flash(_('Schicht abgesagt.'), 'success')
     return redirect(url_for('company_shifts'))
