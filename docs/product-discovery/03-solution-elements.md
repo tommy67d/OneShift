@@ -4,13 +4,13 @@
 
 Problem | Unsere Idee | Beleg | Skizze 
 
-Betriebe haben kurzfristig wenig Zeit | Vorlagen und „Erneut ausschreiben“, Standardwerte im Profil | Vermutung, [Umfrage] | [Vorlagen](<../assets/B3 Schicht-Vorlagen.png>), [Schicht erstellen](<../assets/B2 Schicht erstellen bearbeiten.png>)
+Betriebe haben kurzfristig wenig Zeit | Vorlagen und „Erneut ausschreiben“, Standardwerte im Profil | Vermutung, [Umfrage](material/02-up/beleg-06-umfrage.md) | [Vorlagen](<../assets/B3 Schicht-Vorlagen.png>), [Schicht erstellen](<../assets/B2 Schicht erstellen bearbeiten.png>)
 
-Studierende wollen nur arbeiten, wenn sie Zeit haben | jede Schicht ist ein einzelner Einsatz, Filter nach Datum | [04](material/02-up/beleg-04-vergleich-zenjob.md), [Umfrage] | [Schicht-Feed](<../assets/C1 Schicht-Feed mit Filtern.png>)
+Studierende wollen nur arbeiten, wenn sie Zeit haben | jede Schicht ist ein einzelner Einsatz, Filter nach Datum | [04](material/02-up/beleg-04-vergleich-zenjob.md), [Umfrage](material/02-up/beleg-06-umfrage.md) | [Schicht-Feed](<../assets/C1 Schicht-Feed mit Filtern.png>)
 
 Für viele Jobs ist Deutsch nötig | Oberfläche auf Deutsch und Englisch, benötigte Sprache pro Schicht | [03](material/02-up/beleg-03-sprache.md) | [Schicht-Feed](<../assets/C1 Schicht-Feed mit Filtern.png>)
 
-Betriebe wissen nicht, wer kommt | Anfrage mit Profil und Bewertung, Betrieb bestätigt | Vermutung, [Umfrage] | [Anfragen](<../assets/D1 Buchungsanfragen bestätigen.png>)
+Betriebe wissen nicht, wer kommt | Anfrage mit Profil und Bewertung, Betrieb bestätigt | Vermutung,[Umfrage](material/02-up/beleg-06-umfrage.md) | [Anfragen](<../assets/D1 Buchungsanfragen bestätigen.png>)
 
 Studierende wissen vorher nicht, was sie verdienen | voraussichtlicher Verdienst auf der Detailseite, Verdienstübersicht | Vermutung | [Detailseite](<../assets/C2 Schicht-Detailseite.png>), [Verdienst](<../assets/D3 Verdienstübersicht.png>)
 
