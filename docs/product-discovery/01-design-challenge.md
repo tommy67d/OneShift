@@ -18,10 +18,11 @@ Die Vermutungen stammen aus unserer [Value Proposition](../01-value-proposition.
 
 5. Wir vermuten, dass der Studierendenstatus für Betriebe wichtig ist | bestätigt | [05](material/02-up/beleg-05-regeln.md) |
 
-6. Wir vermuten, dass Betriebe Aushilfen heute über WhatsApp-Gruppen und Kontakte suchen | bestätigt | [Umfrage] |
+6. Wir vermuten, dass Betriebe Aushilfen heute über WhatsApp-Gruppen und Kontakte suchen | bestätigt | [Umfrage](material/02-up/beleg-06-umfrage.md)  |
 
-7. Wir vermuten, dass Betriebe die Person selbst auswählen wollen | bestätigt | [Umfrage] |
+7. Wir vermuten, dass Betriebe die Person selbst auswählen wollen | bestätigt | [Umfrage](material/02-up/beleg-06-umfrage.md)  |
 
 ## Raw Material
 
 - [Entwicklung unserer Idee](material/01-dc/entwicklung.md)
+
