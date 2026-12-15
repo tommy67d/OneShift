@@ -36,6 +36,7 @@ class User(db.Model):
     name = db.Column(db.String(100), nullable=False)
     phone = db.Column(db.String(50))
     lang = db.Column(db.String(2), nullable=False, default='de')
+    api_token = db.Column(db.String(64), unique=True)
 
     # nur Studierende
     enrolled_until = db.Column(db.Date)

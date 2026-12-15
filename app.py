@@ -601,10 +601,20 @@ def api_shifts():
 
 
 @app.route('/api/bookings')
-@student_required
 def api_bookings():
+    header = request.headers.get('Authorization', '')
+    if not header.startswith('Bearer '):
+        abort(401)
+    token = header[len('Bearer '):].strip()
+    if not token:
+        abort(401)
+    user = db.session.execute(db.select(User).filter_by(api_token=token)).scalar_one_or_none()
+    if user is None:
+        abort(401)
+    if user.role != 'student':
+        abort(403)
     result = []
-    for booking in g.user.bookings:
+    for booking in user.bookings:
         result.append({
             'id': booking.id,
             'status': booking.get_status(),
