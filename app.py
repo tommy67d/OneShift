@@ -298,6 +298,8 @@ def my_shifts():
 def cancel_booking(id):
     booking = get_own_booking(id)
     if booking.can_cancel():
+        if booking.status == 'confirmed':
+            booking.shift.saved_status = 'open'
         db.session.delete(booking)
         db.session.commit()
         flash(_('Schicht storniert.'), 'success')
@@ -507,6 +509,8 @@ def confirm_booking(id):
         flash(_('Diese Person hat zu dieser Zeit bereits eine andere Schicht.'), 'danger')
     else:
         booking.status = 'confirmed'
+        if booking.shift.free_spots() <= 0:
+            booking.shift.saved_status = 'filled'
         db.session.commit()
         flash(_('Anfrage bestätigt.'), 'success')
     return redirect(url_for('shift_requests', id=booking.shift_id))

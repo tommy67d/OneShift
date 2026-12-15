@@ -117,6 +117,7 @@ class Shift(db.Model):
     hourly_wage = db.Column(db.Numeric(6, 2), nullable=False)
     positions = db.Column(db.Integer, nullable=False, default=1)
     cancelled = db.Column(db.Boolean, nullable=False, default=False)
+    saved_status = db.Column(db.String(20), nullable=False, default='open')
     company = db.relationship('User', back_populates='shifts')
     bookings = db.relationship('Booking', back_populates='shift')
 
