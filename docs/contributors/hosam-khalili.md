@@ -99,7 +99,27 @@ Die Fälle, die sich mit den Beispieldaten nicht durchklicken lassen (Überschne
 | Versuch: Buchung ohne Bestätigung (Design Decision 01) | [dd.01-sofort-buchen](https://github.com/tommy67d/OneShift/tree/dd.01-sofort-buchen), [454ae1f](https://github.com/tommy67d/OneShift/commit/454ae1f) | [FSWD-Kurs: Design Decisions](https://hwrberlin.github.io/fswd/design-decisions.html) |
 | Versuch: Filtern in der Datenbank (Design Decision 02) | [dd.02-datenbank-filter](https://github.com/tommy67d/OneShift/tree/dd.02-datenbank-filter), [26b7e7b](https://github.com/tommy67d/OneShift/commit/26b7e7b) | [FSWD-Kurs: Design Decisions](https://hwrberlin.github.io/fswd/design-decisions.html) |
 
+## Portfolio Ownership
 
+Ich hatte Portfolio **C** in unserem Team mit **4 Personen**.
+
+| Portfolio Task | Concrete Tasks at OneShift | Proof |
+| :-- | :-- | :-- |
+| **User Experience** | | |
+| Maintain the central user journey | Dafür sorgen, dass Studierende ohne Umweg von der Anmeldung über den Feed und die Detailseite zur Anfrage und zu „Meine Schichten“ kommen. Den Ablauf in der README als Happy Path beschreiben. | [522facd](https://github.com/tommy67d/OneShift/commit/522facd), [a9fc9d0](https://github.com/tommy67d/OneShift/commit/a9fc9d0), [881e310](https://github.com/tommy67d/OneShift/commit/881e310) |
+| Integrate navigation and page structure | Ein gemeinsames Basis-Template mit Navigation, Sprachwahl und Meldungen für alle Seiten, in dem jede Rolle nur ihre eigenen Menüpunkte sieht. | [c893a3c](https://github.com/tommy67d/OneShift/commit/c893a3c), [522facd](https://github.com/tommy67d/OneShift/commit/522facd) |
+| Integrate forms and feedback | Gemeinsame Formular-Grundlage in `forms.py`, Erfolgs- und Fehlermeldungen beim Anfragen und Stornieren. | [c893a3c](https://github.com/tommy67d/OneShift/commit/c893a3c), [a9fc9d0](https://github.com/tommy67d/OneShift/commit/a9fc9d0) |
+| Maintain UI terminology | Alle Texte der Oberfläche laufen über `_()` und das Wörterbuch in `translations.py`, damit dieselben Begriffe auf Deutsch und Englisch überall gleich heißen. | [c893a3c](https://github.com/tommy67d/OneShift/commit/c893a3c), [ba5223f](https://github.com/tommy67d/OneShift/commit/ba5223f) |
+| Monitor code integration | Pull Requests zusammenführen, auch den von Malik. Die gelöschte Beispiel-Datenbank wiederherstellen, damit `main` wieder läuft. Einen Fehler im HTML einer fremden Seite beheben. | Merges [e5c6cf2](https://github.com/tommy67d/OneShift/commit/e5c6cf2), [9eab871](https://github.com/tommy67d/OneShift/commit/9eab871), [26cfb7b](https://github.com/tommy67d/OneShift/commit/26cfb7b), [38fa720](https://github.com/tommy67d/OneShift/commit/38fa720), Datenbank [a7fe0aa](https://github.com/tommy67d/OneShift/commit/a7fe0aa), HTML [94e2ecf](https://github.com/tommy67d/OneShift/commit/94e2ecf) |
+
+### Weitere Beiträge
+
+| Beitrag | Proof |
+| :-- | :-- |
+| Startanleitung in der README, Beispiel-Datenbank und Datenmodell-Seite | [881e310](https://github.com/tommy67d/OneShift/commit/881e310) |
+| Design Decisions 01 und 02 mit Versuchen, Übersicht der Design Decisions | [40e6857](https://github.com/tommy67d/OneShift/commit/40e6857) |
+| Ordnerstruktur `docs/` nach der Kursvorlage | [be41b08](https://github.com/tommy67d/OneShift/commit/be41b08), [104611c](https://github.com/tommy67d/OneShift/commit/104611c) |
+| Bilder der Oberfläche für den Target Scope | [ba066a3](https://github.com/tommy67d/OneShift/commit/ba066a3), [f720022](https://github.com/tommy67d/OneShift/commit/f720022) |
 
 
 # AI Directory
