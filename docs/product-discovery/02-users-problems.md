@@ -37,7 +37,7 @@ Für eine erste Einschätzung haben wir eine kurze Online-Umfrage unter Berliner
 **Beidseitige Auswahl ist beiden Seiten wichtig:** Wir hatten erwartet, dass vor allem Betriebe die Bewerbenden selbst auswählen wollen. In der Umfrage gaben jedoch auch 24 von 38 Studierenden (63 %) an, dass sie sich wohler fühlen, wenn der Betrieb sie vorab aktiv bestätigt – weil dadurch vor Ort klarer ist, welche Aufgaben und Sprachkenntnisse erwartet werden.
 **Skepsis gegenüber klassischen Zeitarbeitsmodellen:** Mehrere Studierende merkten im Freitext an, dass sie bei großen Plattformen oft nicht wissen, für wen sie genau arbeiten, bis kurz vor Schichtbeginn. Ein direktes Profil des Betriebs (Größe, Team, genaue Tätigkeit) wurde deutlich häufiger als Vertrauensfaktor genannt als eine reine Stundenlohn-Angabe.
 
-## [Raw Material]
+## Raw Material
 
 - [Beleg 01: Studierende und Nebenjobs](material/02-up/beleg-01-studierende.md)
 - [Beleg 02: Personal im Gastgewerbe](material/02-up/beleg-02-gastgewerbe.md)
